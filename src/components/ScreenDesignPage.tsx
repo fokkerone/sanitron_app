@@ -6,7 +6,7 @@ import {
   useCallback,
   useEffect,
 } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
   Maximize2,
@@ -43,6 +43,9 @@ export function ScreenDesignPage() {
     screenDesignName: string;
   }>();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const queryString = searchParams.toString();
+  const qsSuffix = queryString ? `?${queryString}` : "";
   const [widthPercent, setWidthPercent] = useState(DEFAULT_WIDTH_PERCENT);
   const containerRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
@@ -166,7 +169,7 @@ export function ScreenDesignPage() {
             </span>
             <ThemeToggle />
             <a
-              href={`/sections/${sectionId}/screen-designs/${screenDesignName}/fullscreen`}
+              href={`/sections/${sectionId}/screen-designs/${screenDesignName}/fullscreen${qsSuffix}`}
               target='_blank'
               rel='noopener noreferrer'
               className='flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition-colors'
@@ -202,7 +205,7 @@ export function ScreenDesignPage() {
           style={{ width: previewWidth, minWidth: MIN_WIDTH, maxWidth: "100%" }}
         >
           <iframe
-            src={`/sections/${sectionId}/screen-designs/${screenDesignName}/fullscreen`}
+            src={`/sections/${sectionId}/screen-designs/${screenDesignName}/fullscreen${qsSuffix}`}
             className='w-full h-full border-0'
             title='Screen Design Preview'
           />

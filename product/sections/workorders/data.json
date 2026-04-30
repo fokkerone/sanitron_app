@@ -1,0 +1,1101 @@
+{
+  "_meta": {
+    "models": {
+      "workorders": "Ein Wartungs- oder Reparaturauftrag, verknüpft mit einer Turbine und einem Incident. Enthält Zeitplanung, zugewiesene Techniker, Materialien und Kommentare.",
+      "technicians": "Techniker, die Workorders zugewiesen bekommen können. Haben Name, Rolle, Spezialisierung und Avatar-Initialen.",
+      "materials": "Materialien und Ersatzteile, die für eine Workorder benötigt werden, mit Artikelnummer, Menge und Einheit.",
+      "comments": "Kommentare und Notizen zu einer Workorder, geschrieben von Technikern oder Disponenten.",
+      "filterOptions": "Vordefinierte Filter-Optionen für die Workorder-Liste (Statuses, Priorities, Techniker)."
+    },
+    "relationships": [
+      "Jede Workorder ist mit genau einer Turbine verknüpft (turbineId, turbineName, siteName)",
+      "Jede Workorder kann mit einem Incident verknüpft sein (incidentId) — aber nicht zwingend",
+      "Jede Workorder hat mindestens einen zugewiesenen Techniker (assignees[])",
+      "Jede Workorder kann mehrere Materialien haben (materials[])",
+      "Jede Workorder hat einen Kommentar-Verlauf (comments[])"
+    ]
+  },
+  "technicians": [
+    {
+      "id": "user-t01",
+      "name": "Markus Huber",
+      "initials": "MH",
+      "role": "Senior-Techniker",
+      "specialization": "Mechanik & Hydraulik",
+      "email": "m.huber@sanitron.de",
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/11.jpg"
+    },
+    {
+      "id": "user-t02",
+      "name": "Stefan Klein",
+      "initials": "SK",
+      "role": "Techniker",
+      "specialization": "Elektrik & Sensorik",
+      "email": "s.klein@sanitron.de",
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/23.jpg"
+    },
+    {
+      "id": "user-t03",
+      "name": "Thomas Bauer",
+      "initials": "TB",
+      "role": "Senior-Techniker",
+      "specialization": "Turbinenwartung",
+      "email": "t.bauer@sanitron.de",
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/37.jpg"
+    },
+    {
+      "id": "user-t04",
+      "name": "Karin Meier",
+      "initials": "KM",
+      "role": "Technikerin",
+      "specialization": "Wasseraufbereitung",
+      "email": "k.meier@sanitron.de",
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/128/14.jpg"
+    },
+    {
+      "id": "user-t05",
+      "name": "Jonas Weber",
+      "initials": "JW",
+      "role": "Techniker",
+      "specialization": "Steuerungstechnik",
+      "email": "j.weber@sanitron.de",
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/42.jpg"
+    },
+    {
+      "id": "user-t06",
+      "name": "Anna Richter",
+      "initials": "AR",
+      "role": "Technikerin",
+      "specialization": "Geruchsminderung & Filtration",
+      "email": "a.richter@sanitron.de",
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/128/28.jpg"
+    },
+    {
+      "id": "user-t07",
+      "name": "Pieter de Vries",
+      "initials": "PV",
+      "role": "Techniker",
+      "specialization": "Mechanik",
+      "email": "p.devries@sanitron.de",
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/55.jpg"
+    },
+    {
+      "id": "user-t08",
+      "name": "Eva Lindström",
+      "initials": "EL",
+      "role": "Technikerin",
+      "specialization": "Elektrik & Diagnose",
+      "email": "e.lindstrom@sanitron.de",
+      "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/128/8.jpg"
+    }
+  ],
+  "filterOptions": {
+    "statuses": [
+      "open",
+      "scheduled",
+      "in_progress",
+      "completed",
+      "cancelled"
+    ],
+    "priorities": [
+      "critical",
+      "high",
+      "medium",
+      "low"
+    ],
+    "technicians": [
+      {
+        "id": "user-t01",
+        "name": "Markus Huber",
+        "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/11.jpg"
+      },
+      {
+        "id": "user-t02",
+        "name": "Stefan Klein",
+        "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/23.jpg"
+      },
+      {
+        "id": "user-t03",
+        "name": "Thomas Bauer",
+        "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/37.jpg"
+      },
+      {
+        "id": "user-t04",
+        "name": "Karin Meier",
+        "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/128/14.jpg"
+      },
+      {
+        "id": "user-t05",
+        "name": "Jonas Weber",
+        "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/42.jpg"
+      },
+      {
+        "id": "user-t06",
+        "name": "Anna Richter",
+        "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/128/28.jpg"
+      },
+      {
+        "id": "user-t07",
+        "name": "Pieter de Vries",
+        "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/55.jpg"
+      },
+      {
+        "id": "user-t08",
+        "name": "Eva Lindström",
+        "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/128/8.jpg"
+      }
+    ],
+    "turbines": [
+      {
+        "id": "trb-0001",
+        "name": "MT-DE-0001",
+        "siteName": "Kläranlage Nord Bayern"
+      },
+      {
+        "id": "trb-0002",
+        "name": "MT-DE-0002",
+        "siteName": "Sanitärstation Mitte NRW"
+      },
+      {
+        "id": "trb-0004",
+        "name": "MT-DE-0004",
+        "siteName": "Sanitärstation Mitte NRW"
+      },
+      {
+        "id": "trb-0006",
+        "name": "MT-DE-0006",
+        "siteName": "Sanitärstation Mitte NRW"
+      },
+      {
+        "id": "trb-0010",
+        "name": "MT-DE-0010",
+        "siteName": "Sanitärstation Mitte NRW"
+      },
+      {
+        "id": "trb-0013",
+        "name": "MT-DE-0013",
+        "siteName": "Kläranlage Nord Bayern"
+      },
+      {
+        "id": "trb-0022",
+        "name": "MT-AT-0022",
+        "siteName": "Wasserwerk Süd Steiermark"
+      },
+      {
+        "id": "trb-0028",
+        "name": "MT-CH-0028",
+        "siteName": "Kläranlage Zürichsee"
+      },
+      {
+        "id": "trb-0036",
+        "name": "MT-NL-0036",
+        "siteName": "Waterzuivering Zuid-Holland"
+      }
+    ]
+  },
+  "workorders": [
+    {
+      "id": "wo-0001-002",
+      "title": "Wartung: Temperaturüberschreitung Generator",
+      "description": "Generator-Temperatur über 85°C — automatische Drosselung aktiv. Kühlsystem prüfen, Thermostat tauschen falls defekt, Lager auf Überhitzungsspuren inspizieren.",
+      "status": "completed",
+      "priority": "critical",
+      "turbineId": "trb-0001",
+      "turbineName": "MT-DE-0001",
+      "siteName": "Kläranlage Nord Bayern",
+      "incidentId": "inc-0001-003",
+      "assignees": [
+        {
+          "id": "user-t01",
+          "name": "Markus Huber",
+          "initials": "MH",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/11.jpg"
+        },
+        {
+          "id": "user-t02",
+          "name": "Stefan Klein",
+          "initials": "SK",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/23.jpg"
+        }
+      ],
+      "scheduledStart": "2026-03-23",
+      "scheduledEnd": "2026-03-25",
+      "actualStart": "2026-03-23",
+      "actualEnd": "2026-03-24",
+      "plannedHours": 16,
+      "actualHours": 11,
+      "materials": [
+        {
+          "id": "mat-001",
+          "name": "Dichtungsset Zulaufventil",
+          "articleNo": "SAN-DI-4420",
+          "quantity": 2,
+          "unit": "Stk"
+        },
+        {
+          "id": "mat-002",
+          "name": "Thermostat NTC 10K",
+          "articleNo": "SAN-SE-1180",
+          "quantity": 1,
+          "unit": "Stk"
+        },
+        {
+          "id": "mat-003",
+          "name": "Kühlmittel BioCool 5L",
+          "articleNo": "SAN-CH-0055",
+          "quantity": 2,
+          "unit": "Kanister"
+        }
+      ],
+      "comments": [
+        {
+          "id": "cmt-001",
+          "authorId": "user-t01",
+          "authorName": "Markus Huber",
+          "text": "Thermostat defekt, Austausch eingeleitet. Kühlmittelstand war ebenfalls niedrig.",
+          "createdAt": "2026-03-23T08:30:00Z"
+        },
+        {
+          "id": "cmt-002",
+          "authorId": "user-t02",
+          "authorName": "Stefan Klein",
+          "text": "Sensorik nach Thermostatwechsel kalibriert. Temperatur jetzt stabil bei 62°C.",
+          "createdAt": "2026-03-23T14:15:00Z"
+        },
+        {
+          "id": "cmt-003",
+          "authorId": "user-t01",
+          "authorName": "Markus Huber",
+          "text": "Abnahme erfolgt. Anlage läuft seit 12h im Normalbetrieb. Workorder wird geschlossen.",
+          "createdAt": "2026-03-24T09:00:00Z"
+        }
+      ],
+      "createdAt": "2026-03-22T09:00:00Z",
+      "updatedAt": "2026-03-24T09:00:00Z"
+    },
+    {
+      "id": "wo-0001-003",
+      "title": "Inspektion: Vibrationssensor Lager B",
+      "description": "Erhöhte Vibrationen am Lager B detektiert. Sensor prüfen, ggf. Lager tauschen. Vorsorgliche Inspektion.",
+      "status": "in_progress",
+      "priority": "high",
+      "turbineId": "trb-0001",
+      "turbineName": "MT-DE-0001",
+      "siteName": "Kläranlage Nord Bayern",
+      "incidentId": "inc-0001-005",
+      "assignees": [
+        {
+          "id": "user-t03",
+          "name": "Thomas Bauer",
+          "initials": "TB",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/37.jpg"
+        }
+      ],
+      "scheduledStart": "2026-04-28",
+      "scheduledEnd": "2026-04-30",
+      "actualStart": "2026-04-28",
+      "actualEnd": null,
+      "plannedHours": 12,
+      "actualHours": 6,
+      "materials": [
+        {
+          "id": "mat-004",
+          "name": "Kugellager SKF 6205-2RS",
+          "articleNo": "SAN-LA-6205",
+          "quantity": 1,
+          "unit": "Stk"
+        },
+        {
+          "id": "mat-005",
+          "name": "Vibrationssensor VS-200",
+          "articleNo": "SAN-SE-0200",
+          "quantity": 1,
+          "unit": "Stk"
+        }
+      ],
+      "comments": [
+        {
+          "id": "cmt-004",
+          "authorId": "user-t03",
+          "authorName": "Thomas Bauer",
+          "text": "Vibrationswerte bei 4.2mm/s — oberhalb Grenzwert. Lager zeigt leichte Laufspuren. Austausch empfohlen.",
+          "createdAt": "2026-04-28T10:00:00Z"
+        },
+        {
+          "id": "cmt-005",
+          "authorId": "user-t03",
+          "authorName": "Thomas Bauer",
+          "text": "Ersatzlager bestellt, Lieferung morgen früh. Turbine läuft vorerst weiter im gedrosselten Modus.",
+          "createdAt": "2026-04-28T15:30:00Z"
+        }
+      ],
+      "createdAt": "2026-04-27T14:00:00Z",
+      "updatedAt": "2026-04-28T15:30:00Z"
+    },
+    {
+      "id": "wo-0004-001",
+      "title": "Reparatur: Zulaufventil blockiert",
+      "description": "Zulaufventil klemmt bei 40% — Fremdkörper im Ventilsitz vermutet. Ventil demontieren, reinigen, Dichtungen ersetzen.",
+      "status": "scheduled",
+      "priority": "high",
+      "turbineId": "trb-0004",
+      "turbineName": "MT-DE-0004",
+      "siteName": "Sanitärstation Mitte NRW",
+      "incidentId": "inc-0004-002",
+      "assignees": [
+        {
+          "id": "user-t01",
+          "name": "Markus Huber",
+          "initials": "MH",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/11.jpg"
+        },
+        {
+          "id": "user-t04",
+          "name": "Karin Meier",
+          "initials": "KM",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/128/14.jpg"
+        }
+      ],
+      "scheduledStart": "2026-05-02",
+      "scheduledEnd": "2026-05-03",
+      "actualStart": null,
+      "actualEnd": null,
+      "plannedHours": 8,
+      "actualHours": 0,
+      "materials": [
+        {
+          "id": "mat-006",
+          "name": "Dichtungsset Zulaufventil",
+          "articleNo": "SAN-DI-4420",
+          "quantity": 1,
+          "unit": "Stk"
+        },
+        {
+          "id": "mat-007",
+          "name": "Reinigungsmittel BioClear 5L",
+          "articleNo": "SAN-CH-0010",
+          "quantity": 1,
+          "unit": "Kanister"
+        }
+      ],
+      "comments": [
+        {
+          "id": "cmt-006",
+          "authorId": "user-t01",
+          "authorName": "Markus Huber",
+          "text": "Material bestellt. Einsatz für Freitag geplant — Techniker verfügbar.",
+          "createdAt": "2026-04-29T11:00:00Z"
+        }
+      ],
+      "createdAt": "2026-04-28T16:00:00Z",
+      "updatedAt": "2026-04-29T11:00:00Z"
+    },
+    {
+      "id": "wo-0006-001",
+      "title": "Notfall: Komplettausfall Steuerungseinheit",
+      "description": "Steuerungseinheit reagiert nicht, Turbine vollständig offline. Sofortiger Austausch der SPS-Platine erforderlich. Alle Sensordaten seit 48h nicht verfügbar.",
+      "status": "in_progress",
+      "priority": "critical",
+      "turbineId": "trb-0006",
+      "turbineName": "MT-DE-0006",
+      "siteName": "Sanitärstation Mitte NRW",
+      "incidentId": "inc-0006-001",
+      "assignees": [
+        {
+          "id": "user-t05",
+          "name": "Jonas Weber",
+          "initials": "JW",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/42.jpg"
+        },
+        {
+          "id": "user-t02",
+          "name": "Stefan Klein",
+          "initials": "SK",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/23.jpg"
+        }
+      ],
+      "scheduledStart": "2026-04-29",
+      "scheduledEnd": "2026-05-01",
+      "actualStart": "2026-04-29",
+      "actualEnd": null,
+      "plannedHours": 20,
+      "actualHours": 14,
+      "materials": [
+        {
+          "id": "mat-008",
+          "name": "SPS-Platine Siemens S7-1200",
+          "articleNo": "SAN-EL-7200",
+          "quantity": 1,
+          "unit": "Stk"
+        },
+        {
+          "id": "mat-009",
+          "name": "Sicherungsset 24V DC",
+          "articleNo": "SAN-EL-0024",
+          "quantity": 1,
+          "unit": "Set"
+        },
+        {
+          "id": "mat-010",
+          "name": "Kabelbaum Hauptsteuerung",
+          "articleNo": "SAN-EL-KB01",
+          "quantity": 1,
+          "unit": "Stk"
+        }
+      ],
+      "comments": [
+        {
+          "id": "cmt-007",
+          "authorId": "user-t05",
+          "authorName": "Jonas Weber",
+          "text": "SPS-Platine eingetroffen. Alte Platine zeigt Brandspuren an Relais R3. Tausch läuft.",
+          "createdAt": "2026-04-29T09:15:00Z"
+        },
+        {
+          "id": "cmt-008",
+          "authorId": "user-t02",
+          "authorName": "Stefan Klein",
+          "text": "Kabelbaum teilweise beschädigt — muss ebenfalls getauscht werden. Lieferzeit 4h.",
+          "createdAt": "2026-04-29T13:00:00Z"
+        },
+        {
+          "id": "cmt-009",
+          "authorId": "user-t05",
+          "authorName": "Jonas Weber",
+          "text": "Kabelbaum verbaut, SPS-Programmierung wird aufgespielt. Erste Funktionstests morgen früh.",
+          "createdAt": "2026-04-30T08:30:00Z"
+        }
+      ],
+      "createdAt": "2026-04-28T22:00:00Z",
+      "updatedAt": "2026-04-30T08:30:00Z"
+    },
+    {
+      "id": "wo-0013-001",
+      "title": "Diagnose: Intermittierender Sensorausfall",
+      "description": "Durchfluss- und Drucksensoren liefern sporadisch keine Daten. Kabelverbindungen und Sensorplatinen prüfen.",
+      "status": "open",
+      "priority": "medium",
+      "turbineId": "trb-0013",
+      "turbineName": "MT-DE-0013",
+      "siteName": "Kläranlage Nord Bayern",
+      "incidentId": "inc-0013-002",
+      "assignees": [
+        {
+          "id": "user-t08",
+          "name": "Eva Lindström",
+          "initials": "EL",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/128/8.jpg"
+        }
+      ],
+      "scheduledStart": "2026-05-05",
+      "scheduledEnd": "2026-05-06",
+      "actualStart": null,
+      "actualEnd": null,
+      "plannedHours": 8,
+      "actualHours": 0,
+      "materials": [],
+      "comments": [
+        {
+          "id": "cmt-010",
+          "authorId": "user-t08",
+          "authorName": "Eva Lindström",
+          "text": "Vorabanalyse der Sensor-Logs zeigt Signalabbrüche alle 2-3 Stunden. Vermutung: lockerer Stecker oder EMV-Störung.",
+          "createdAt": "2026-04-30T10:00:00Z"
+        }
+      ],
+      "createdAt": "2026-04-29T15:00:00Z",
+      "updatedAt": "2026-04-30T10:00:00Z"
+    },
+    {
+      "id": "wo-0022-001",
+      "title": "Wartung: Aktivkohlefilter wechseln",
+      "description": "Planmäßiger Filterwechsel nach 6 Monaten Betriebsdauer. Aktivkohlefilter und Vorfilter tauschen, Geruchsmessung durchführen.",
+      "status": "completed",
+      "priority": "low",
+      "turbineId": "trb-0022",
+      "turbineName": "MT-AT-0022",
+      "siteName": "Wasserwerk Süd Steiermark",
+      "incidentId": null,
+      "assignees": [
+        {
+          "id": "user-t06",
+          "name": "Anna Richter",
+          "initials": "AR",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/128/28.jpg"
+        }
+      ],
+      "scheduledStart": "2026-04-14",
+      "scheduledEnd": "2026-04-14",
+      "actualStart": "2026-04-14",
+      "actualEnd": "2026-04-14",
+      "plannedHours": 4,
+      "actualHours": 3.5,
+      "materials": [
+        {
+          "id": "mat-011",
+          "name": "Aktivkohlefilter Geruchsminderung",
+          "articleNo": "SAN-FI-AK50",
+          "quantity": 2,
+          "unit": "Stk"
+        },
+        {
+          "id": "mat-012",
+          "name": "Vorfilter Grobpartikel 50µm",
+          "articleNo": "SAN-FI-GP50",
+          "quantity": 1,
+          "unit": "Stk"
+        }
+      ],
+      "comments": [
+        {
+          "id": "cmt-011",
+          "authorId": "user-t06",
+          "authorName": "Anna Richter",
+          "text": "Filter gewechselt. Geruchsmessung ergibt 0.8 ppm H₂S — weit unter Grenzwert. Nächster Wechsel in 6 Monaten.",
+          "createdAt": "2026-04-14T14:00:00Z"
+        }
+      ],
+      "createdAt": "2026-04-10T08:00:00Z",
+      "updatedAt": "2026-04-14T14:00:00Z"
+    },
+    {
+      "id": "wo-0028-001",
+      "title": "Reparatur: Leckage am Ablaufrohr",
+      "description": "Wasseraustritt am Ablaufrohr Verbindungsstück DN50. Rohrverbindung neu abdichten, ggf. Fitting ersetzen.",
+      "status": "completed",
+      "priority": "high",
+      "turbineId": "trb-0028",
+      "turbineName": "MT-CH-0028",
+      "siteName": "Kläranlage Zürichsee",
+      "incidentId": "inc-0028-001",
+      "assignees": [
+        {
+          "id": "user-t07",
+          "name": "Pieter de Vries",
+          "initials": "PV",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/55.jpg"
+        },
+        {
+          "id": "user-t04",
+          "name": "Karin Meier",
+          "initials": "KM",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/128/14.jpg"
+        }
+      ],
+      "scheduledStart": "2026-04-07",
+      "scheduledEnd": "2026-04-08",
+      "actualStart": "2026-04-07",
+      "actualEnd": "2026-04-08",
+      "plannedHours": 10,
+      "actualHours": 12,
+      "materials": [
+        {
+          "id": "mat-013",
+          "name": "Rohrfitting DN50 Edelstahl",
+          "articleNo": "SAN-RO-DN50",
+          "quantity": 2,
+          "unit": "Stk"
+        },
+        {
+          "id": "mat-014",
+          "name": "EPDM-Dichtring DN50",
+          "articleNo": "SAN-DI-EP50",
+          "quantity": 4,
+          "unit": "Stk"
+        },
+        {
+          "id": "mat-015",
+          "name": "Teflon-Dichtband PTFE",
+          "articleNo": "SAN-DI-PTFE",
+          "quantity": 1,
+          "unit": "Rolle"
+        }
+      ],
+      "comments": [
+        {
+          "id": "cmt-012",
+          "authorId": "user-t07",
+          "authorName": "Pieter de Vries",
+          "text": "Fitting war korrodiert — Edelstahl-Ersatz eingesetzt. Dichtungstest läuft über Nacht.",
+          "createdAt": "2026-04-07T16:00:00Z"
+        },
+        {
+          "id": "cmt-013",
+          "authorId": "user-t04",
+          "authorName": "Karin Meier",
+          "text": "24h-Test bestanden, keine Leckage mehr. Wasserqualität im Normbereich.",
+          "createdAt": "2026-04-08T10:30:00Z"
+        }
+      ],
+      "createdAt": "2026-04-06T09:00:00Z",
+      "updatedAt": "2026-04-08T10:30:00Z"
+    },
+    {
+      "id": "wo-0036-001",
+      "title": "Wartung: Keilriemen und Riemenscheibe",
+      "description": "Keilriemen zeigt Verschleißspuren, Riemenscheibe hat leichten Grat. Präventiver Austausch beider Komponenten.",
+      "status": "completed",
+      "priority": "medium",
+      "turbineId": "trb-0036",
+      "turbineName": "MT-NL-0036",
+      "siteName": "Waterzuivering Zuid-Holland",
+      "incidentId": "inc-0036-001",
+      "assignees": [
+        {
+          "id": "user-t03",
+          "name": "Thomas Bauer",
+          "initials": "TB",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/37.jpg"
+        }
+      ],
+      "scheduledStart": "2026-04-21",
+      "scheduledEnd": "2026-04-22",
+      "actualStart": "2026-04-21",
+      "actualEnd": "2026-04-21",
+      "plannedHours": 6,
+      "actualHours": 4,
+      "materials": [
+        {
+          "id": "mat-016",
+          "name": "Keilriemen Gates PowerGrip GT3",
+          "articleNo": "SAN-ME-KR03",
+          "quantity": 1,
+          "unit": "Stk"
+        },
+        {
+          "id": "mat-017",
+          "name": "Riemenscheibe Aluminium Ø120",
+          "articleNo": "SAN-ME-RS12",
+          "quantity": 1,
+          "unit": "Stk"
+        }
+      ],
+      "comments": [
+        {
+          "id": "cmt-014",
+          "authorId": "user-t03",
+          "authorName": "Thomas Bauer",
+          "text": "Riemen und Scheibe getauscht. Spannung auf 45N eingestellt. Läuft sauber.",
+          "createdAt": "2026-04-21T15:00:00Z"
+        }
+      ],
+      "createdAt": "2026-04-19T10:00:00Z",
+      "updatedAt": "2026-04-21T15:00:00Z"
+    },
+    {
+      "id": "wo-0002-001",
+      "title": "Inspektion: Geruchsentwicklung Ablauf",
+      "description": "Anwohnerbeschwerde über Geruch. Filtersystem, Belüftung und Abwasserzusammensetzung prüfen.",
+      "status": "open",
+      "priority": "medium",
+      "turbineId": "trb-0002",
+      "turbineName": "MT-DE-0002",
+      "siteName": "Sanitärstation Mitte NRW",
+      "incidentId": "inc-0002-004",
+      "assignees": [
+        {
+          "id": "user-t06",
+          "name": "Anna Richter",
+          "initials": "AR",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/128/28.jpg"
+        },
+        {
+          "id": "user-t04",
+          "name": "Karin Meier",
+          "initials": "KM",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/128/14.jpg"
+        }
+      ],
+      "scheduledStart": "2026-05-05",
+      "scheduledEnd": "2026-05-06",
+      "actualStart": null,
+      "actualEnd": null,
+      "plannedHours": 10,
+      "actualHours": 0,
+      "materials": [
+        {
+          "id": "mat-018",
+          "name": "Aktivkohlefilter Geruchsminderung",
+          "articleNo": "SAN-FI-AK50",
+          "quantity": 3,
+          "unit": "Stk"
+        },
+        {
+          "id": "mat-019",
+          "name": "pH-Teststreifen (100er Pack)",
+          "articleNo": "SAN-CH-PH01",
+          "quantity": 1,
+          "unit": "Pack"
+        }
+      ],
+      "comments": [],
+      "createdAt": "2026-04-30T09:00:00Z",
+      "updatedAt": "2026-04-30T09:00:00Z"
+    },
+    {
+      "id": "wo-0010-001",
+      "title": "Präventiv: Jahrerwartung Turbine",
+      "description": "Umfassende Jahreswartung gemäß Wartungsplan. Alle mechanischen, elektrischen und hydraulischen Komponenten inspizieren und verschleißteile tauschen.",
+      "status": "scheduled",
+      "priority": "low",
+      "turbineId": "trb-0010",
+      "turbineName": "MT-DE-0010",
+      "siteName": "Sanitärstation Mitte NRW",
+      "incidentId": null,
+      "assignees": [
+        {
+          "id": "user-t01",
+          "name": "Markus Huber",
+          "initials": "MH",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/11.jpg"
+        },
+        {
+          "id": "user-t03",
+          "name": "Thomas Bauer",
+          "initials": "TB",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/37.jpg"
+        },
+        {
+          "id": "user-t05",
+          "name": "Jonas Weber",
+          "initials": "JW",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/42.jpg"
+        }
+      ],
+      "scheduledStart": "2026-05-12",
+      "scheduledEnd": "2026-05-14",
+      "actualStart": null,
+      "actualEnd": null,
+      "plannedHours": 24,
+      "actualHours": 0,
+      "materials": [
+        {
+          "id": "mat-020",
+          "name": "Wartungsset Jahresinspektion",
+          "articleNo": "SAN-WS-YEAR",
+          "quantity": 1,
+          "unit": "Set"
+        },
+        {
+          "id": "mat-021",
+          "name": "Hydrauliköl HLP 46 (10L)",
+          "articleNo": "SAN-CH-HLP46",
+          "quantity": 1,
+          "unit": "Kanister"
+        },
+        {
+          "id": "mat-022",
+          "name": "Filterset Komplett",
+          "articleNo": "SAN-FI-KOMP",
+          "quantity": 1,
+          "unit": "Set"
+        }
+      ],
+      "comments": [
+        {
+          "id": "cmt-015",
+          "authorId": "user-t01",
+          "authorName": "Markus Huber",
+          "text": "Wartungsplan erstellt. Drei-Personen-Team eingeteilt. Material wird bis 10. Mai geliefert.",
+          "createdAt": "2026-04-28T08:00:00Z"
+        }
+      ],
+      "createdAt": "2026-04-25T10:00:00Z",
+      "updatedAt": "2026-04-28T08:00:00Z"
+    },
+    {
+      "id": "wo-0003-001",
+      "title": "Reparatur: Ablaufpumpe defekt",
+      "description": "Ablaufpumpe fördert nur noch 30% der Nennleistung. Impeller prüfen, ggf. Pumpe komplett tauschen.",
+      "status": "in_progress",
+      "priority": "high",
+      "turbineId": "trb-0003",
+      "turbineName": "MT-DE-0003",
+      "siteName": "Kläranlage Nord Bayern",
+      "incidentId": "inc-0003-003",
+      "assignees": [
+        {
+          "id": "user-t07",
+          "name": "Pieter de Vries",
+          "initials": "PV",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/55.jpg"
+        }
+      ],
+      "scheduledStart": "2026-04-29",
+      "scheduledEnd": "2026-05-01",
+      "actualStart": "2026-04-29",
+      "actualEnd": null,
+      "plannedHours": 14,
+      "actualHours": 8,
+      "materials": [
+        {
+          "id": "mat-023",
+          "name": "Impeller Grundfos SP5A-12",
+          "articleNo": "SAN-PU-IM12",
+          "quantity": 1,
+          "unit": "Stk"
+        },
+        {
+          "id": "mat-024",
+          "name": "Wellendichtring 35x52x7",
+          "articleNo": "SAN-DI-WD35",
+          "quantity": 2,
+          "unit": "Stk"
+        }
+      ],
+      "comments": [
+        {
+          "id": "cmt-016",
+          "authorId": "user-t07",
+          "authorName": "Pieter de Vries",
+          "text": "Impeller stark abgenutzt — Kantenprofil fast vollständig weg. Kompletter Tausch notwendig.",
+          "createdAt": "2026-04-29T11:00:00Z"
+        },
+        {
+          "id": "cmt-017",
+          "authorId": "user-t07",
+          "authorName": "Pieter de Vries",
+          "text": "Neuer Impeller eingebaut. Pumpe fördert jetzt 95% Nennleistung. Endtest morgen.",
+          "createdAt": "2026-04-30T14:00:00Z"
+        }
+      ],
+      "createdAt": "2026-04-28T14:00:00Z",
+      "updatedAt": "2026-04-30T14:00:00Z"
+    },
+    {
+      "id": "wo-0036-002",
+      "title": "Diagnose: Ungewöhnliche Geräusche Getriebe",
+      "description": "Schleifen und Klacken aus dem Getriebe bei > 800 RPM. Getriebeöl prüfen, Zahnräder auf Verschleiß inspizieren.",
+      "status": "open",
+      "priority": "high",
+      "turbineId": "trb-0036",
+      "turbineName": "MT-NL-0036",
+      "siteName": "Waterzuivering Zuid-Holland",
+      "incidentId": "inc-0036-003",
+      "assignees": [
+        {
+          "id": "user-t03",
+          "name": "Thomas Bauer",
+          "initials": "TB",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/37.jpg"
+        },
+        {
+          "id": "user-t07",
+          "name": "Pieter de Vries",
+          "initials": "PV",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/55.jpg"
+        }
+      ],
+      "scheduledStart": "2026-05-07",
+      "scheduledEnd": "2026-05-09",
+      "actualStart": null,
+      "actualEnd": null,
+      "plannedHours": 16,
+      "actualHours": 0,
+      "materials": [
+        {
+          "id": "mat-025",
+          "name": "Getriebeöl Klüber GH 6-150",
+          "articleNo": "SAN-CH-GH15",
+          "quantity": 2,
+          "unit": "Liter"
+        }
+      ],
+      "comments": [
+        {
+          "id": "cmt-018",
+          "authorId": "user-t03",
+          "authorName": "Thomas Bauer",
+          "text": "Audio-Aufnahme angefordert. Klingt nach Lagerschaden im Zwischenrad. Weitere Analyse vor Ort nötig.",
+          "createdAt": "2026-04-30T09:00:00Z"
+        }
+      ],
+      "createdAt": "2026-04-29T16:00:00Z",
+      "updatedAt": "2026-04-30T09:00:00Z"
+    },
+    {
+      "id": "wo-0006-003",
+      "title": "Wartung: Geruchsfilter nach Stillstand",
+      "description": "Nach dem Steuerungsausfall (wo-0006-001) stehendes Wasser im System. Geruchsfilter präventiv wechseln und Abwasserkanäle spülen.",
+      "status": "scheduled",
+      "priority": "medium",
+      "turbineId": "trb-0006",
+      "turbineName": "MT-DE-0006",
+      "siteName": "Sanitärstation Mitte NRW",
+      "incidentId": null,
+      "assignees": [
+        {
+          "id": "user-t06",
+          "name": "Anna Richter",
+          "initials": "AR",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/128/28.jpg"
+        }
+      ],
+      "scheduledStart": "2026-05-03",
+      "scheduledEnd": "2026-05-03",
+      "actualStart": null,
+      "actualEnd": null,
+      "plannedHours": 4,
+      "actualHours": 0,
+      "materials": [
+        {
+          "id": "mat-026",
+          "name": "Aktivkohlefilter Geruchsminderung",
+          "articleNo": "SAN-FI-AK50",
+          "quantity": 2,
+          "unit": "Stk"
+        },
+        {
+          "id": "mat-027",
+          "name": "Spülschlauch 20m DN25",
+          "articleNo": "SAN-RO-SP25",
+          "quantity": 1,
+          "unit": "Stk"
+        }
+      ],
+      "comments": [],
+      "createdAt": "2026-04-30T07:00:00Z",
+      "updatedAt": "2026-04-30T07:00:00Z"
+    },
+    {
+      "id": "wo-0022-002",
+      "title": "Reparatur: Drucksensor Fehlanzeige",
+      "description": "Drucksensor zeigt dauerhaft 0 bar trotz laufendem Betrieb. Sensor tauschen und Leitung auf Verstopfung prüfen.",
+      "status": "cancelled",
+      "priority": "medium",
+      "turbineId": "trb-0022",
+      "turbineName": "MT-AT-0022",
+      "siteName": "Wasserwerk Süd Steiermark",
+      "incidentId": "inc-0022-003",
+      "assignees": [
+        {
+          "id": "user-t08",
+          "name": "Eva Lindström",
+          "initials": "EL",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/128/8.jpg"
+        }
+      ],
+      "scheduledStart": "2026-04-17",
+      "scheduledEnd": "2026-04-17",
+      "actualStart": null,
+      "actualEnd": null,
+      "plannedHours": 4,
+      "actualHours": 0,
+      "materials": [
+        {
+          "id": "mat-028",
+          "name": "Drucksensor 0-10bar Edelstahl",
+          "articleNo": "SAN-SE-PS10",
+          "quantity": 1,
+          "unit": "Stk"
+        }
+      ],
+      "comments": [
+        {
+          "id": "cmt-019",
+          "authorId": "user-t08",
+          "authorName": "Eva Lindström",
+          "text": "Remote-Diagnose ergab: Sensorkabel war nur locker. Per Telefon-Anleitung vor Ort behoben. WO wird storniert.",
+          "createdAt": "2026-04-16T11:00:00Z"
+        }
+      ],
+      "createdAt": "2026-04-15T14:00:00Z",
+      "updatedAt": "2026-04-16T11:00:00Z"
+    },
+    {
+      "id": "wo-0028-002",
+      "title": "Präventiv: Winterfestmachung",
+      "description": "Frostschutzmaßnahmen vor der Wintersaison: Heizung in Technikraum prüfen, Frostschutzmittel in Leitungen, Isolierung kontrollieren.",
+      "status": "completed",
+      "priority": "low",
+      "turbineId": "trb-0028",
+      "turbineName": "MT-CH-0028",
+      "siteName": "Kläranlage Zürichsee",
+      "incidentId": null,
+      "assignees": [
+        {
+          "id": "user-t07",
+          "name": "Pieter de Vries",
+          "initials": "PV",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/55.jpg"
+        },
+        {
+          "id": "user-t06",
+          "name": "Anna Richter",
+          "initials": "AR",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/128/28.jpg"
+        }
+      ],
+      "scheduledStart": "2026-03-15",
+      "scheduledEnd": "2026-03-16",
+      "actualStart": "2026-03-15",
+      "actualEnd": "2026-03-15",
+      "plannedHours": 8,
+      "actualHours": 5,
+      "materials": [
+        {
+          "id": "mat-029",
+          "name": "Frostschutzmittel Propylenglykol 10L",
+          "articleNo": "SAN-CH-FP10",
+          "quantity": 2,
+          "unit": "Kanister"
+        },
+        {
+          "id": "mat-030",
+          "name": "Rohrisolierung Armaflex 22mm",
+          "articleNo": "SAN-IS-AF22",
+          "quantity": 10,
+          "unit": "Meter"
+        }
+      ],
+      "comments": [
+        {
+          "id": "cmt-020",
+          "authorId": "user-t07",
+          "authorName": "Pieter de Vries",
+          "text": "Alle Leitungen isoliert, Frostschutz eingefüllt. Heizung Technikraum auf 8°C Minimum eingestellt.",
+          "createdAt": "2026-03-15T15:30:00Z"
+        }
+      ],
+      "createdAt": "2026-03-10T10:00:00Z",
+      "updatedAt": "2026-03-15T15:30:00Z"
+    },
+    {
+      "id": "wo-0004-002",
+      "title": "Inspektion: Effizienzabfall seit Firmware-Update",
+      "description": "Seit dem letzten Firmware-Update ist die Effizienz um 8% gesunken. Parameter und Regelkreise überprüfen.",
+      "status": "open",
+      "priority": "low",
+      "turbineId": "trb-0004",
+      "turbineName": "MT-DE-0004",
+      "siteName": "Sanitärstation Mitte NRW",
+      "incidentId": null,
+      "assignees": [
+        {
+          "id": "user-t05",
+          "name": "Jonas Weber",
+          "initials": "JW",
+          "avatarUrl": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/128/42.jpg"
+        }
+      ],
+      "scheduledStart": "2026-05-08",
+      "scheduledEnd": "2026-05-08",
+      "actualStart": null,
+      "actualEnd": null,
+      "plannedHours": 6,
+      "actualHours": 0,
+      "materials": [],
+      "comments": [
+        {
+          "id": "cmt-021",
+          "authorId": "user-t05",
+          "authorName": "Jonas Weber",
+          "text": "Firmware-Changelog gecheckt — PID-Regler-Koeffizienten wurden geändert. Muss vor Ort die alten Werte wiederherstellen und vergleichen.",
+          "createdAt": "2026-04-30T11:30:00Z"
+        }
+      ],
+      "createdAt": "2026-04-30T08:00:00Z",
+      "updatedAt": "2026-04-30T11:30:00Z"
+    }
+  ]
+}

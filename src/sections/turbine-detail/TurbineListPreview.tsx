@@ -10,8 +10,8 @@ export default function TurbineListPreview() {
       turbines={dashboardData.turbines as any}
       filterOptions={dashboardData.filterOptions as any}
       onTurbineClick={(id) =>
-        (window.top ?? window).location.href =
-          `/sections/turbine-detail/screen-designs/TurbineDetailPreview?turbineId=${id}`
+        ((window.top ?? window).location.href =
+          `/sections/turbine-detail/screen-designs/TurbineDetailPreview?turbineId=${id}`)
       }
       onSearch={(q) => console.log("Search:", q)}
     />

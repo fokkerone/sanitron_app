@@ -43,9 +43,7 @@ export default function TurbineDetailPreview() {
         )
       }
       onBack={() =>
-        nav(
-          `/sections/turbine-detail/screen-designs/TurbineListPreview`,
-        )
+        nav(`/sections/turbine-detail/screen-designs/TurbineListPreview`)
       }
     />
   );

@@ -392,7 +392,7 @@ export function TurbineList({
               e.currentTarget.style.color = C.textQuaternary;
               e.currentTarget.style.borderColor = C.borderSubtle;
             }}
-            title="Details anzeigen"
+            title='Details anzeigen'
           >
             <ChevronRight size={14} />
           </button>

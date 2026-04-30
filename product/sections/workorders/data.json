@@ -90,19 +90,8 @@
     }
   ],
   "filterOptions": {
-    "statuses": [
-      "open",
-      "scheduled",
-      "in_progress",
-      "completed",
-      "cancelled"
-    ],
-    "priorities": [
-      "critical",
-      "high",
-      "medium",
-      "low"
-    ],
+    "statuses": ["open", "scheduled", "in_progress", "completed", "cancelled"],
+    "priorities": ["critical", "high", "medium", "low"],
     "technicians": [
       {
         "id": "user-t01",

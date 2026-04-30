@@ -1,0 +1,203 @@
+{
+  "_meta": {
+    "models": {
+      "user": "Der aktuell eingeloggte Benutzer mit persönlichen Daten, Avatar und Organisationszugehörigkeit.",
+      "notificationSettings": "Benachrichtigungspräferenzen pro Alert-Typ und Kanal (E-Mail, Push, In-App) sowie Schweregrad-Schwelle.",
+      "securitySettings": "Sicherheitseinstellungen wie 2FA-Status und letzte Passwortänderung.",
+      "appSettings": "App-weite Einstellungen: Sprache, Zeitzone, Datumsformat und Theme.",
+      "activityLog": "Chronologische Liste der letzten Nutzeraktionen auf der Plattform."
+    },
+    "relationships": [
+      "Der User gehört zu einem Customer (Organisation)",
+      "NotificationSettings gehören zum User und referenzieren Alert-Typen",
+      "ActivityLog-Einträge referenzieren Objekte (Workorders, Alerts, Turbinen)"
+    ]
+  },
+  "user": {
+    "id": "usr-001",
+    "firstName": "Alex",
+    "lastName": "Morgan",
+    "email": "alex.morgan@sanitron.io",
+    "role": "Plant Operator",
+    "organization": "Sanitron GmbH",
+    "avatarUrl": "https://i.pravatar.cc/150?u=alex-morgan",
+    "initials": "AM",
+    "phone": "+49 170 123 4567",
+    "joinedAt": "2024-09-15T08:00:00Z"
+  },
+  "notificationSettings": {
+    "channels": ["email", "push", "inApp"],
+    "severityThreshold": "warning",
+    "alertTypes": [
+      {
+        "type": "blockage",
+        "label": "Blockade erkannt",
+        "email": true,
+        "push": true,
+        "inApp": true
+      },
+      {
+        "type": "performance_drop",
+        "label": "Leistungsabfall",
+        "email": true,
+        "push": true,
+        "inApp": true
+      },
+      {
+        "type": "system_failure",
+        "label": "Systemausfall",
+        "email": true,
+        "push": true,
+        "inApp": true
+      },
+      {
+        "type": "sensor_fault",
+        "label": "Sensorstörung",
+        "email": false,
+        "push": true,
+        "inApp": true
+      },
+      {
+        "type": "maintenance_due",
+        "label": "Wartung fällig",
+        "email": true,
+        "push": false,
+        "inApp": true
+      },
+      {
+        "type": "flow_anomaly",
+        "label": "Durchfluss anomal",
+        "email": false,
+        "push": false,
+        "inApp": true
+      }
+    ]
+  },
+  "securitySettings": {
+    "twoFactorEnabled": false,
+    "lastPasswordChange": "2026-01-12T10:30:00Z",
+    "activeSessions": 2
+  },
+  "appSettings": {
+    "language": "de",
+    "timezone": "Europe/Berlin",
+    "dateFormat": "DD.MM.YYYY",
+    "theme": "dark",
+    "languageOptions": [
+      { "value": "de", "label": "Deutsch" },
+      { "value": "en", "label": "English" },
+      { "value": "fr", "label": "Français" },
+      { "value": "nl", "label": "Nederlands" }
+    ],
+    "timezoneOptions": [
+      { "value": "Europe/Berlin", "label": "Berlin (CET/CEST)" },
+      { "value": "Europe/Vienna", "label": "Wien (CET/CEST)" },
+      { "value": "Europe/Zurich", "label": "Zürich (CET/CEST)" },
+      { "value": "Europe/Amsterdam", "label": "Amsterdam (CET/CEST)" },
+      { "value": "Europe/London", "label": "London (GMT/BST)" },
+      { "value": "UTC", "label": "UTC" }
+    ],
+    "dateFormatOptions": [
+      { "value": "DD.MM.YYYY", "label": "DD.MM.YYYY" },
+      { "value": "MM/DD/YYYY", "label": "MM/DD/YYYY" },
+      { "value": "YYYY-MM-DD", "label": "YYYY-MM-DD" }
+    ],
+    "themeOptions": [
+      { "value": "dark", "label": "Dark" },
+      { "value": "light", "label": "Light" },
+      { "value": "system", "label": "System" }
+    ]
+  },
+  "activityLog": [
+    {
+      "id": "act-001",
+      "action": "workorder_created",
+      "label": "Workorder erstellt",
+      "targetType": "workorder",
+      "targetId": "wo-0001-016",
+      "targetLabel": "Schaufelreinigung MT-DE-0006",
+      "timestamp": "2026-04-30T07:45:00Z"
+    },
+    {
+      "id": "act-002",
+      "action": "alert_acknowledged",
+      "label": "Alert bestätigt",
+      "targetType": "alert",
+      "targetId": "alt-006",
+      "targetLabel": "Anomaler Durchfluss erkannt",
+      "timestamp": "2026-04-30T06:10:00Z"
+    },
+    {
+      "id": "act-003",
+      "action": "workorder_completed",
+      "label": "Workorder abgeschlossen",
+      "targetType": "workorder",
+      "targetId": "wo-0001-005",
+      "targetLabel": "Leistungsprüfung MT-DE-0002",
+      "timestamp": "2026-04-29T16:20:00Z"
+    },
+    {
+      "id": "act-004",
+      "action": "alert_resolved",
+      "label": "Alert gelöst",
+      "targetType": "alert",
+      "targetId": "alt-015",
+      "targetLabel": "Blockade erfolgreich beseitigt",
+      "timestamp": "2026-04-29T21:02:00Z"
+    },
+    {
+      "id": "act-005",
+      "action": "profile_updated",
+      "label": "Profil aktualisiert",
+      "targetType": "user",
+      "targetId": "usr-001",
+      "targetLabel": "E-Mail-Adresse geändert",
+      "timestamp": "2026-04-28T14:30:00Z"
+    },
+    {
+      "id": "act-006",
+      "action": "notification_settings_changed",
+      "label": "Benachrichtigungen geändert",
+      "targetType": "settings",
+      "targetId": null,
+      "targetLabel": "Push für Sensorstörung aktiviert",
+      "timestamp": "2026-04-28T09:15:00Z"
+    },
+    {
+      "id": "act-007",
+      "action": "workorder_created",
+      "label": "Workorder erstellt",
+      "targetType": "workorder",
+      "targetId": "wo-0001-012",
+      "targetLabel": "Firmware-Update MT-DE-0013",
+      "timestamp": "2026-04-27T11:00:00Z"
+    },
+    {
+      "id": "act-008",
+      "action": "alert_muted",
+      "label": "Alert stummgeschaltet",
+      "targetType": "alert",
+      "targetId": "alt-018",
+      "targetLabel": "Systemausfall Steuerungsmodul",
+      "timestamp": "2026-04-24T10:20:00Z"
+    },
+    {
+      "id": "act-009",
+      "action": "password_changed",
+      "label": "Passwort geändert",
+      "targetType": "user",
+      "targetId": "usr-001",
+      "targetLabel": null,
+      "timestamp": "2026-01-12T10:30:00Z"
+    },
+    {
+      "id": "act-010",
+      "action": "login",
+      "label": "Anmeldung",
+      "targetType": "session",
+      "targetId": null,
+      "targetLabel": "Chrome auf macOS — Berlin",
+      "timestamp": "2026-04-30T07:02:00Z"
+    }
+  ]
+}

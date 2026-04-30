@@ -3,7 +3,7 @@ import data from "@/../product/sections/workorders/data.json";
 import { WorkorderDetail } from "./components/WorkorderDetail";
 
 const nav = (path: string) => {
-  ((window.top ?? window).location.href = path);
+  (window.top ?? window).location.href = path;
 };
 
 export default function WorkorderDetailPreview() {
@@ -25,7 +25,7 @@ export default function WorkorderDetailPreview() {
           minHeight: "60vh",
           color: "#8a8f98",
           fontSize: "14px",
-          fontFamily: 'Inter Variable, system-ui, sans-serif',
+          fontFamily: "Inter Variable, system-ui, sans-serif",
         }}
       >
         Workorder nicht gefunden. Wähle eine Workorder aus der Liste.
@@ -37,13 +37,21 @@ export default function WorkorderDetailPreview() {
     <WorkorderDetail
       workorder={workorder}
       onEdit={(id) =>
-        nav(`/sections/workorders/screen-designs/WorkorderFormPreview?workorderId=${id}`)
+        nav(
+          `/sections/workorders/screen-designs/WorkorderFormPreview?workorderId=${id}`,
+        )
       }
       onTurbineClick={(turbineId) =>
-        nav(`/sections/turbine-detail/screen-designs/TurbineDetailPreview?turbineId=${turbineId}`)
+        nav(
+          `/sections/turbine-detail/screen-designs/TurbineDetailPreview?turbineId=${turbineId}`,
+        )
       }
-      onIncidentClick={(incidentId) => console.log("Navigate to incident:", incidentId)}
-      onAddComment={(woId, text) => console.log("Add comment to", woId, ":", text)}
+      onIncidentClick={(incidentId) =>
+        console.log("Navigate to incident:", incidentId)
+      }
+      onAddComment={(woId, text) =>
+        console.log("Add comment to", woId, ":", text)
+      }
       onBack={() =>
         nav("/sections/workorders/screen-designs/WorkorderListPreview")
       }

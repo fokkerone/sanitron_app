@@ -3,7 +3,7 @@ import data from "@/../product/sections/workorders/data.json";
 import { WorkorderForm } from "./components/WorkorderForm";
 
 const nav = (path: string) => {
-  ((window.top ?? window).location.href = path);
+  (window.top ?? window).location.href = path;
 };
 
 export default function WorkorderFormPreview() {
@@ -25,7 +25,9 @@ export default function WorkorderFormPreview() {
       }}
       onCancel={() => {
         if (workorderId) {
-          nav(`/sections/workorders/screen-designs/WorkorderDetailPreview?workorderId=${workorderId}`);
+          nav(
+            `/sections/workorders/screen-designs/WorkorderDetailPreview?workorderId=${workorderId}`,
+          );
         } else {
           nav("/sections/workorders/screen-designs/WorkorderListPreview");
         }

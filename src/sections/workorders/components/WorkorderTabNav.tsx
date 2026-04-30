@@ -35,9 +35,19 @@ interface WorkorderTabNavProps {
   totalCount: number;
 }
 
-export function WorkorderTabNav({ active, onTabChange, totalCount }: WorkorderTabNavProps) {
+export function WorkorderTabNav({
+  active,
+  onTabChange,
+  totalCount,
+}: WorkorderTabNavProps) {
   return (
-    <div style={{ padding: "24px 24px 0 24px", fontFamily: FONT.family, fontFeatureSettings: FONT.features }}>
+    <div
+      style={{
+        padding: "24px 24px 0 24px",
+        fontFamily: FONT.family,
+        fontFeatureSettings: FONT.features,
+      }}
+    >
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
@@ -58,7 +68,14 @@ export function WorkorderTabNav({ active, onTabChange, totalCount }: WorkorderTa
         >
           Workorders
         </h1>
-        <p style={{ fontSize: "14px", fontWeight: 400, color: C.textTertiary, margin: "0 0 20px 0" }}>
+        <p
+          style={{
+            fontSize: "14px",
+            fontWeight: 400,
+            color: C.textTertiary,
+            margin: "0 0 20px 0",
+          }}
+        >
           {totalCount} Wartungs- und Reparaturaufträge
         </p>
       </motion.div>
@@ -85,7 +102,9 @@ export function WorkorderTabNav({ active, onTabChange, totalCount }: WorkorderTa
                 padding: "10px 16px",
                 borderRadius: "8px 8px 0 0",
                 border: "none",
-                borderBottom: isActive ? `2px solid ${C.brand}` : "2px solid transparent",
+                borderBottom: isActive
+                  ? `2px solid ${C.brand}`
+                  : "2px solid transparent",
                 background: isActive ? "rgba(255,255,255,0.03)" : "transparent",
                 color: isActive ? C.textPrimary : C.textQuaternary,
                 fontSize: "13px",

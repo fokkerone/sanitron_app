@@ -1,0 +1,48 @@
+{
+  "_meta": {
+    "models": {
+      "branding": "Die Branding-Daten für die linke Gradient-Seite des Split-Screen-Layouts — Logo, Produktname und Tagline.",
+      "socialProviders": "Die verfügbaren OAuth-Login-Anbieter mit Name, Icon-Bezeichner und Auth-URL.",
+      "errorMessages": "Mögliche Fehlermeldungen, die beim Login inline angezeigt werden."
+    },
+    "relationships": [
+      "Social Providers werden als alternative Login-Methoden neben dem E-Mail/Passwort-Formular angezeigt",
+      "Error Messages werden bei fehlgeschlagenem Login im Formular eingeblendet"
+    ]
+  },
+  "branding": {
+    "productName": "Sanitron",
+    "tagline": "Energie aus Abwasser — sichtbar, steuerbar, messbar.",
+    "logoUrl": "/sanitron-logo.svg"
+  },
+  "socialProviders": [
+    {
+      "id": "google",
+      "name": "Google",
+      "icon": "google",
+      "authUrl": "/auth/google"
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "icon": "microsoft",
+      "authUrl": "/auth/microsoft"
+    }
+  ],
+  "errorMessages": {
+    "invalidCredentials": "E-Mail oder Passwort ist ungültig. Bitte versuchen Sie es erneut.",
+    "generic": "Anmeldung fehlgeschlagen. Bitte versuchen Sie es später erneut."
+  },
+  "defaultFormValues": {
+    "email": "",
+    "password": ""
+  },
+  "sampleCredentials": {
+    "email": "alex.morgan@sanitron.de",
+    "password": "••••••••"
+  },
+  "links": {
+    "forgotPassword": "/auth/forgot-password",
+    "adminContact": "mailto:admin@sanitron.de"
+  }
+}

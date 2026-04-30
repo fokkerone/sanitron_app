@@ -86,31 +86,44 @@ export function WorkorderForm({
 
   const [title, setTitle] = useState(workorder?.title ?? "");
   const [description, setDescription] = useState(workorder?.description ?? "");
-  const [status, setStatus] = useState<WorkorderStatus>(workorder?.status ?? "open");
-  const [priority, setPriority] = useState<WorkorderPriority>(workorder?.priority ?? "medium");
+  const [status, setStatus] = useState<WorkorderStatus>(
+    workorder?.status ?? "open",
+  );
+  const [priority, setPriority] = useState<WorkorderPriority>(
+    workorder?.priority ?? "medium",
+  );
   const [turbineId, setTurbineId] = useState(workorder?.turbineId ?? "");
   const [assigneeIds, setAssigneeIds] = useState<string[]>(
-    workorder?.assignees.map((a) => a.id) ?? []
+    workorder?.assignees.map((a) => a.id) ?? [],
   );
-  const [scheduledStart, setScheduledStart] = useState(workorder?.scheduledStart ?? "");
-  const [scheduledEnd, setScheduledEnd] = useState(workorder?.scheduledEnd ?? "");
-  const [materials, setMaterials] = useState<{ name: string; articleNo: string; quantity: number; unit: string }[]>(
+  const [scheduledStart, setScheduledStart] = useState(
+    workorder?.scheduledStart ?? "",
+  );
+  const [scheduledEnd, setScheduledEnd] = useState(
+    workorder?.scheduledEnd ?? "",
+  );
+  const [materials, setMaterials] = useState<
+    { name: string; articleNo: string; quantity: number; unit: string }[]
+  >(
     workorder?.materials.map((m) => ({
       name: m.name,
       articleNo: m.articleNo,
       quantity: m.quantity,
       unit: m.unit,
-    })) ?? []
+    })) ?? [],
   );
 
   const toggleTechnician = useCallback((id: string) => {
     setAssigneeIds((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
     );
   }, []);
 
   const addMaterial = useCallback(() => {
-    setMaterials((prev) => [...prev, { name: "", articleNo: "", quantity: 1, unit: "Stk" }]);
+    setMaterials((prev) => [
+      ...prev,
+      { name: "", articleNo: "", quantity: 1, unit: "Stk" },
+    ]);
   }, []);
 
   const removeMaterial = useCallback((index: number) => {
@@ -118,12 +131,16 @@ export function WorkorderForm({
   }, []);
 
   const updateMaterial = useCallback(
-    (index: number, field: keyof (typeof materials)[0], value: string | number) => {
+    (
+      index: number,
+      field: keyof (typeof materials)[0],
+      value: string | number,
+    ) => {
       setMaterials((prev) =>
-        prev.map((m, i) => (i === index ? { ...m, [field]: value } : m))
+        prev.map((m, i) => (i === index ? { ...m, [field]: value } : m)),
       );
     },
-    []
+    [],
   );
 
   const handleSubmit = useCallback(() => {
@@ -139,9 +156,25 @@ export function WorkorderForm({
       materials,
     };
     onSave?.(data);
-  }, [title, description, status, priority, turbineId, assigneeIds, scheduledStart, scheduledEnd, materials, onSave]);
+  }, [
+    title,
+    description,
+    status,
+    priority,
+    turbineId,
+    assigneeIds,
+    scheduledStart,
+    scheduledEnd,
+    materials,
+    onSave,
+  ]);
 
-  const isValid = title.trim() && turbineId && assigneeIds.length > 0 && scheduledStart && scheduledEnd;
+  const isValid =
+    title.trim() &&
+    turbineId &&
+    assigneeIds.length > 0 &&
+    scheduledStart &&
+    scheduledEnd;
 
   return (
     <div
@@ -178,10 +211,10 @@ export function WorkorderForm({
           <div>
             <label style={labelStyle}>Titel *</label>
             <input
-              type="text"
+              type='text'
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Wartung, Reparatur, Inspektion..."
+              placeholder='Wartung, Reparatur, Inspektion...'
               style={inputStyle}
             />
           </div>
@@ -192,14 +225,20 @@ export function WorkorderForm({
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Detaillierte Beschreibung der Aufgabe..."
+              placeholder='Detaillierte Beschreibung der Aufgabe...'
               rows={3}
               style={{ ...inputStyle, resize: "vertical", minHeight: "80px" }}
             />
           </div>
 
           {/* Status + Priority row */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "16px",
+            }}
+          >
             <div>
               <label style={labelStyle}>Status</label>
               <select
@@ -208,7 +247,11 @@ export function WorkorderForm({
                 style={{ ...inputStyle, cursor: "pointer", appearance: "none" }}
               >
                 {STATUS_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value} style={{ background: "#0A1219", color: C.textSecondary }}>
+                  <option
+                    key={o.value}
+                    value={o.value}
+                    style={{ background: "#0A1219", color: C.textSecondary }}
+                  >
                     {o.label}
                   </option>
                 ))}
@@ -218,11 +261,17 @@ export function WorkorderForm({
               <label style={labelStyle}>Priorität *</label>
               <select
                 value={priority}
-                onChange={(e) => setPriority(e.target.value as WorkorderPriority)}
+                onChange={(e) =>
+                  setPriority(e.target.value as WorkorderPriority)
+                }
                 style={{ ...inputStyle, cursor: "pointer", appearance: "none" }}
               >
                 {PRIORITY_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value} style={{ background: "#0A1219", color: C.textSecondary }}>
+                  <option
+                    key={o.value}
+                    value={o.value}
+                    style={{ background: "#0A1219", color: C.textSecondary }}
+                  >
                     {o.label}
                   </option>
                 ))}
@@ -238,11 +287,18 @@ export function WorkorderForm({
               onChange={(e) => setTurbineId(e.target.value)}
               style={{ ...inputStyle, cursor: "pointer", appearance: "none" }}
             >
-              <option value="" style={{ background: "#0A1219", color: C.textQuaternary }}>
+              <option
+                value=''
+                style={{ background: "#0A1219", color: C.textQuaternary }}
+              >
                 Turbine auswählen...
               </option>
               {turbines.map((t) => (
-                <option key={t.id} value={t.id} style={{ background: "#0A1219", color: C.textSecondary }}>
+                <option
+                  key={t.id}
+                  value={t.id}
+                  style={{ background: "#0A1219", color: C.textSecondary }}
+                >
                   {t.name} — {t.siteName}
                 </option>
               ))}
@@ -250,11 +306,17 @@ export function WorkorderForm({
           </div>
 
           {/* Dates */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "16px",
+            }}
+          >
             <div>
               <label style={labelStyle}>Geplanter Start *</label>
               <input
-                type="date"
+                type='date'
                 value={scheduledStart}
                 onChange={(e) => setScheduledStart(e.target.value)}
                 style={{ ...inputStyle, cursor: "pointer" }}
@@ -263,7 +325,7 @@ export function WorkorderForm({
             <div>
               <label style={labelStyle}>Geplantes Ende *</label>
               <input
-                type="date"
+                type='date'
                 value={scheduledEnd}
                 onChange={(e) => setScheduledEnd(e.target.value)}
                 style={{ ...inputStyle, cursor: "pointer" }}
@@ -288,7 +350,9 @@ export function WorkorderForm({
                       padding: "6px 12px",
                       borderRadius: "9999px",
                       border: `1px solid ${selected ? C.brand : C.borderStandard}`,
-                      background: selected ? "rgba(94,106,210,0.12)" : "rgba(255,255,255,0.02)",
+                      background: selected
+                        ? "rgba(94,106,210,0.12)"
+                        : "rgba(255,255,255,0.02)",
                       color: selected ? C.brand : C.textTertiary,
                       fontSize: "12px",
                       fontWeight: 510,
@@ -317,7 +381,14 @@ export function WorkorderForm({
 
           {/* Materials */}
           <div>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px" }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                marginBottom: "8px",
+              }}
+            >
               <label style={{ ...labelStyle, margin: 0 }}>Materialien</label>
               <button
                 onClick={addMaterial}
@@ -339,7 +410,9 @@ export function WorkorderForm({
                 <Plus size={12} /> Hinzufügen
               </button>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+            <div
+              style={{ display: "flex", flexDirection: "column", gap: "8px" }}
+            >
               {materials.map((m, i) => (
                 <div
                   key={i}
@@ -351,32 +424,48 @@ export function WorkorderForm({
                   }}
                 >
                   <input
-                    type="text"
-                    placeholder="Material"
+                    type='text'
+                    placeholder='Material'
                     value={m.name}
                     onChange={(e) => updateMaterial(i, "name", e.target.value)}
                     style={{ ...inputStyle, padding: "7px 10px" }}
                   />
                   <input
-                    type="text"
-                    placeholder="Art.-Nr."
+                    type='text'
+                    placeholder='Art.-Nr.'
                     value={m.articleNo}
-                    onChange={(e) => updateMaterial(i, "articleNo", e.target.value)}
-                    style={{ ...inputStyle, padding: "7px 10px", fontSize: "12px" }}
+                    onChange={(e) =>
+                      updateMaterial(i, "articleNo", e.target.value)
+                    }
+                    style={{
+                      ...inputStyle,
+                      padding: "7px 10px",
+                      fontSize: "12px",
+                    }}
                   />
                   <input
-                    type="number"
+                    type='number'
                     min={1}
                     value={m.quantity}
-                    onChange={(e) => updateMaterial(i, "quantity", Number(e.target.value))}
-                    style={{ ...inputStyle, padding: "7px 10px", textAlign: "center" }}
+                    onChange={(e) =>
+                      updateMaterial(i, "quantity", Number(e.target.value))
+                    }
+                    style={{
+                      ...inputStyle,
+                      padding: "7px 10px",
+                      textAlign: "center",
+                    }}
                   />
                   <input
-                    type="text"
-                    placeholder="Einheit"
+                    type='text'
+                    placeholder='Einheit'
                     value={m.unit}
                     onChange={(e) => updateMaterial(i, "unit", e.target.value)}
-                    style={{ ...inputStyle, padding: "7px 10px", fontSize: "12px" }}
+                    style={{
+                      ...inputStyle,
+                      padding: "7px 10px",
+                      fontSize: "12px",
+                    }}
                   />
                   <button
                     onClick={() => removeMaterial(i)}

@@ -36,13 +36,14 @@ const FONT = {
   heading: 'Quicksand, "Inter Variable", system-ui, sans-serif',
 };
 
-const STATUS_COLORS: Record<WorkorderStatus, { color: string; label: string }> = {
-  open:        { color: "#3b82f6", label: "Offen" },
-  scheduled:   { color: "#6366f1", label: "Geplant" },
-  in_progress: { color: "#22c55e", label: "In Arbeit" },
-  completed:   { color: "#10b981", label: "Erledigt" },
-  cancelled:   { color: "#62666d", label: "Abgebrochen" },
-};
+const STATUS_COLORS: Record<WorkorderStatus, { color: string; label: string }> =
+  {
+    open: { color: "#3b82f6", label: "Offen" },
+    scheduled: { color: "#6366f1", label: "Geplant" },
+    in_progress: { color: "#22c55e", label: "In Arbeit" },
+    completed: { color: "#10b981", label: "Erledigt" },
+    cancelled: { color: "#62666d", label: "Abgebrochen" },
+  };
 
 const PRIORITY_COLORS: Record<WorkorderPriority, string> = {
   critical: "#ef4444",
@@ -75,7 +76,7 @@ function toGanttMarkers(workorders: Workorder[]): GanttMarkerProps[] {
       (wo) =>
         (wo.priority === "critical" || wo.priority === "high") &&
         wo.status !== "completed" &&
-        wo.status !== "cancelled"
+        wo.status !== "cancelled",
     )
     .map((wo) => ({
       id: `marker-${wo.id}`,
@@ -150,10 +151,10 @@ export function WorkorderGantt({
             minHeight: "400px",
           }}
         >
-          <GanttProvider range="monthly" zoom={100}>
+          <GanttProvider range='monthly' zoom={100}>
             <GanttSidebar>
               <GanttSidebarHeader />
-              <GanttSidebarGroup name="Workorders">
+              <GanttSidebarGroup name='Workorders'>
                 {features.map((feature) => {
                   const wo = workorders.find((w) => w.id === feature.id);
                   return (

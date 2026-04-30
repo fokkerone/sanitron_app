@@ -1,9 +1,11 @@
 # Workorders Specification
 
 ## Overview
+
 Zentrale Verwaltung aller Wartungs- und Reparaturaufträge im Sanitron-Netzwerk. Die Section bietet fünf Views: eine filterbare Workorder-Liste (DataGrid), eine klassische Gantt-Ansicht zur Zeitplanung, ein Kanban-Board zur Status-Übersicht, eine Workorder-Detailansicht und ein Formular zum Erstellen/Bearbeiten von Workorders. Alle Views sind vollständig verlinkt und navigierbar.
 
 ## User Flows
+
 - Nutzer öffnet die Workorder-Liste und filtert nach Status, Priorität, Techniker, Turbine/Standort oder Zeitraum (reui Filters wie im Dashboard)
 - Nutzer klickt auf eine Workorder-Zeile → navigiert zur Workorder-Detailseite
 - Nutzer wechselt zwischen Listen-, Gantt- und Kanban-Ansicht über Tab-Navigation
@@ -15,6 +17,7 @@ Zentrale Verwaltung aller Wartungs- und Reparaturaufträge im Sanitron-Netzwerk.
 - Nutzer navigiert von der Detailseite zurück zur Liste oder zur verknüpften Turbine/Incident
 
 ## UI Requirements
+
 - Workorder-Liste als DataGrid mit @tanstack/react-table, Sortierung, Pagination (25 pro Seite) und reui Filters (Status, Priorität, Techniker, Turbine/Standort, Zeitraum)
 - Tab-Navigation (Liste | Gantt | Kanban) im Kopfbereich der Section
 - Gantt-Chart: klassische horizontale Balken auf Zeitachse, Zeilen = Workorders, farbcodiert nach Status/Priorität, scrollbare Zeitachse (Tage/Wochen/Monate)
@@ -25,4 +28,5 @@ Zentrale Verwaltung aller Wartungs- und Reparaturaufträge im Sanitron-Netzwerk.
 - Farbcodierung: Priorität (Kritisch = rot, Hoch = orange, Mittel = gelb, Niedrig = grau), Status (Offen = blau, Geplant = indigo, In Arbeit = grün, Erledigt = smaragd, Abgebrochen = grau)
 
 ## Configuration
+
 - shell: true

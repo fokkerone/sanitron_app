@@ -59,19 +59,41 @@ const FONT = {
 };
 
 // Status + Priority config (spec.md)
-const STATUS_CONFIG: Record<WorkorderStatus, { color: string; bg: string; label: string }> = {
-  open:        { color: "#3b82f6", bg: "rgba(59,130,246,0.12)",  label: "Offen" },
-  scheduled:   { color: "#6366f1", bg: "rgba(99,102,241,0.12)",  label: "Geplant" },
-  in_progress: { color: "#22c55e", bg: "rgba(34,197,94,0.12)",   label: "In Arbeit" },
-  completed:   { color: "#10b981", bg: "rgba(16,185,129,0.12)",  label: "Erledigt" },
-  cancelled:   { color: "#62666d", bg: "rgba(255,255,255,0.04)", label: "Abgebrochen" },
+const STATUS_CONFIG: Record<
+  WorkorderStatus,
+  { color: string; bg: string; label: string }
+> = {
+  open: { color: "#3b82f6", bg: "rgba(59,130,246,0.12)", label: "Offen" },
+  scheduled: {
+    color: "#6366f1",
+    bg: "rgba(99,102,241,0.12)",
+    label: "Geplant",
+  },
+  in_progress: {
+    color: "#22c55e",
+    bg: "rgba(34,197,94,0.12)",
+    label: "In Arbeit",
+  },
+  completed: {
+    color: "#10b981",
+    bg: "rgba(16,185,129,0.12)",
+    label: "Erledigt",
+  },
+  cancelled: {
+    color: "#62666d",
+    bg: "rgba(255,255,255,0.04)",
+    label: "Abgebrochen",
+  },
 };
 
-const PRIORITY_CONFIG: Record<WorkorderPriority, { color: string; bg: string; label: string }> = {
-  critical: { color: "#ef4444", bg: "rgba(239,68,68,0.12)",  label: "Kritisch" },
-  high:     { color: "#f97316", bg: "rgba(249,115,22,0.12)", label: "Hoch" },
-  medium:   { color: "#eab308", bg: "rgba(234,179,8,0.12)",  label: "Mittel" },
-  low:      { color: "#62666d", bg: "rgba(255,255,255,0.04)", label: "Niedrig" },
+const PRIORITY_CONFIG: Record<
+  WorkorderPriority,
+  { color: string; bg: string; label: string }
+> = {
+  critical: { color: "#ef4444", bg: "rgba(239,68,68,0.12)", label: "Kritisch" },
+  high: { color: "#f97316", bg: "rgba(249,115,22,0.12)", label: "Hoch" },
+  medium: { color: "#eab308", bg: "rgba(234,179,8,0.12)", label: "Mittel" },
+  low: { color: "#62666d", bg: "rgba(255,255,255,0.04)", label: "Niedrig" },
 };
 
 // ═══════════════════════════════════════════════════════
@@ -159,15 +181,26 @@ export function WorkorderList({
 
   const filteredWorkorders = useMemo(() => {
     return workorders.filter((wo) => {
-      if (activeFilterValues.status?.length && !activeFilterValues.status.includes(wo.status))
+      if (
+        activeFilterValues.status?.length &&
+        !activeFilterValues.status.includes(wo.status)
+      )
         return false;
-      if (activeFilterValues.priority?.length && !activeFilterValues.priority.includes(wo.priority))
+      if (
+        activeFilterValues.priority?.length &&
+        !activeFilterValues.priority.includes(wo.priority)
+      )
         return false;
       if (activeFilterValues.technician?.length) {
-        const hasMatch = wo.assignees.some((a) => activeFilterValues.technician.includes(a.id));
+        const hasMatch = wo.assignees.some((a) =>
+          activeFilterValues.technician.includes(a.id),
+        );
         if (!hasMatch) return false;
       }
-      if (activeFilterValues.turbine?.length && !activeFilterValues.turbine.includes(wo.turbineId))
+      if (
+        activeFilterValues.turbine?.length &&
+        !activeFilterValues.turbine.includes(wo.turbineId)
+      )
         return false;
       if (searchQuery) {
         const q = searchQuery.toLowerCase();
@@ -209,7 +242,13 @@ export function WorkorderList({
         size: 320,
         cell: ({ row }) => (
           <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-            <span style={{ fontWeight: 510, color: C.textPrimary, fontSize: "13px" }}>
+            <span
+              style={{
+                fontWeight: 510,
+                color: C.textPrimary,
+                fontSize: "13px",
+              }}
+            >
               {row.original.title}
             </span>
             <span style={{ fontSize: "11px", color: C.textQuaternary }}>
@@ -257,7 +296,13 @@ export function WorkorderList({
         size: 160,
         cell: ({ row }) => (
           <div style={{ display: "flex", flexDirection: "column", gap: "1px" }}>
-            <span style={{ fontSize: "13px", fontWeight: 510, color: C.textSecondary }}>
+            <span
+              style={{
+                fontSize: "13px",
+                fontWeight: 510,
+                color: C.textSecondary,
+              }}
+            >
               {row.original.turbineName}
             </span>
             <span style={{ fontSize: "11px", color: C.textQuaternary }}>
@@ -325,7 +370,10 @@ export function WorkorderList({
         size: 100,
         cell: ({ row }) => {
           const { plannedHours, actualHours } = row.original;
-          const pct = plannedHours > 0 ? Math.min((actualHours / plannedHours) * 100, 100) : 0;
+          const pct =
+            plannedHours > 0
+              ? Math.min((actualHours / plannedHours) * 100, 100)
+              : 0;
           const overBudget = actualHours > plannedHours;
           return (
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -394,7 +442,7 @@ export function WorkorderList({
               e.currentTarget.style.color = C.textQuaternary;
               e.currentTarget.style.borderColor = C.borderSubtle;
             }}
-            title="Details anzeigen"
+            title='Details anzeigen'
           >
             <ChevronRight size={14} />
           </button>
@@ -440,7 +488,7 @@ export function WorkorderList({
               filters={reFilters}
               fields={filterFields}
               onChange={setReFilters}
-              size="sm"
+              size='sm'
               i18n={{
                 addFilter: "Filter hinzufügen",
                 searchFields: "Filter suchen...",
@@ -479,8 +527,8 @@ export function WorkorderList({
                 }}
               />
               <input
-                type="text"
-                placeholder="Workorder suchen..."
+                type='text'
+                placeholder='Workorder suchen...'
                 value={searchQuery}
                 onChange={(e) => handleSearch(e.target.value)}
                 style={{
@@ -534,7 +582,9 @@ export function WorkorderList({
       {/* Table */}
       <div style={{ padding: "16px 24px 40px 24px" }}>
         <div style={{ marginBottom: "12px" }}>
-          <span style={{ fontSize: "13px", fontWeight: 400, color: C.textTertiary }}>
+          <span
+            style={{ fontSize: "13px", fontWeight: 400, color: C.textTertiary }}
+          >
             {filteredWorkorders.length} von {workorders.length} Aufträgen
           </span>
         </div>
@@ -561,7 +611,11 @@ export function WorkorderList({
                     {headerGroup.headers.map((header) => (
                       <th
                         key={header.id}
-                        onClick={header.column.getCanSort() ? header.column.getToggleSortingHandler() : undefined}
+                        onClick={
+                          header.column.getCanSort()
+                            ? header.column.getToggleSortingHandler()
+                            : undefined
+                        }
                         style={{
                           padding: "12px 16px",
                           textAlign: "left",
@@ -571,22 +625,38 @@ export function WorkorderList({
                           letterSpacing: "0.04em",
                           textTransform: "uppercase",
                           borderBottom: `1px solid ${C.borderSubtle}`,
-                          cursor: header.column.getCanSort() ? "pointer" : "default",
+                          cursor: header.column.getCanSort()
+                            ? "pointer"
+                            : "default",
                           userSelect: "none",
                           whiteSpace: "nowrap",
                           background: "rgba(255,255,255,0.01)",
-                          width: header.getSize() ? `${header.getSize()}px` : undefined,
+                          width: header.getSize()
+                            ? `${header.getSize()}px`
+                            : undefined,
                         }}
                       >
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                        <span
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "4px",
+                          }}
+                        >
                           {header.isPlaceholder
                             ? null
-                            : flexRender(header.column.columnDef.header, header.getContext())}
+                            : flexRender(
+                                header.column.columnDef.header,
+                                header.getContext(),
+                              )}
                           {header.column.getIsSorted() === "asc" && (
                             <ArrowUpDown size={10} style={{ opacity: 0.6 }} />
                           )}
                           {header.column.getIsSorted() === "desc" && (
-                            <ArrowUpDown size={10} style={{ opacity: 0.6, transform: "scaleY(-1)" }} />
+                            <ArrowUpDown
+                              size={10}
+                              style={{ opacity: 0.6, transform: "scaleY(-1)" }}
+                            />
                           )}
                         </span>
                       </th>
@@ -608,10 +678,12 @@ export function WorkorderList({
                       transition: "background 0.12s ease",
                     }}
                     onMouseEnter={(e) => {
-                      (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.03)";
+                      (e.currentTarget as HTMLElement).style.background =
+                        "rgba(255,255,255,0.03)";
                     }}
                     onMouseLeave={(e) => {
-                      (e.currentTarget as HTMLElement).style.background = "transparent";
+                      (e.currentTarget as HTMLElement).style.background =
+                        "transparent";
                     }}
                   >
                     {row.getVisibleCells().map((cell) => (
@@ -623,7 +695,10 @@ export function WorkorderList({
                           verticalAlign: "middle",
                         }}
                       >
-                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        {flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext(),
+                        )}
                       </td>
                     ))}
                   </motion.tr>
@@ -646,7 +721,8 @@ export function WorkorderList({
             }}
           >
             <span>
-              Seite {table.getState().pagination.pageIndex + 1} von {table.getPageCount()}
+              Seite {table.getState().pagination.pageIndex + 1} von{" "}
+              {table.getPageCount()}
             </span>
             <div style={{ display: "flex", gap: "8px" }}>
               <button
@@ -660,10 +736,14 @@ export function WorkorderList({
                   borderRadius: "8px",
                   border: `1px solid ${C.borderStandard}`,
                   background: "rgba(255,255,255,0.03)",
-                  color: table.getCanPreviousPage() ? C.textSecondary : C.textQuaternary,
+                  color: table.getCanPreviousPage()
+                    ? C.textSecondary
+                    : C.textQuaternary,
                   fontSize: "12px",
                   fontWeight: 510,
-                  cursor: table.getCanPreviousPage() ? "pointer" : "not-allowed",
+                  cursor: table.getCanPreviousPage()
+                    ? "pointer"
+                    : "not-allowed",
                   opacity: table.getCanPreviousPage() ? 1 : 0.5,
                   fontFamily: FONT.family,
                 }}
@@ -681,7 +761,9 @@ export function WorkorderList({
                   borderRadius: "8px",
                   border: `1px solid ${C.borderStandard}`,
                   background: "rgba(255,255,255,0.03)",
-                  color: table.getCanNextPage() ? C.textSecondary : C.textQuaternary,
+                  color: table.getCanNextPage()
+                    ? C.textSecondary
+                    : C.textQuaternary,
                   fontSize: "12px",
                   fontWeight: 510,
                   cursor: table.getCanNextPage() ? "pointer" : "not-allowed",

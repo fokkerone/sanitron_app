@@ -29,19 +29,47 @@ const FONT = {
   heading: 'Quicksand, "Inter Variable", system-ui, sans-serif',
 };
 
-const STATUS_COLUMNS: { status: WorkorderStatus; label: string; color: string; dotColor: string }[] = [
-  { status: "open",        label: "Offen",       color: "#3b82f6", dotColor: "#3b82f6" },
-  { status: "scheduled",   label: "Geplant",     color: "#6366f1", dotColor: "#6366f1" },
-  { status: "in_progress", label: "In Arbeit",   color: "#22c55e", dotColor: "#22c55e" },
-  { status: "completed",   label: "Erledigt",    color: "#10b981", dotColor: "#10b981" },
-  { status: "cancelled",   label: "Abgebrochen", color: "#62666d", dotColor: "#62666d" },
+const STATUS_COLUMNS: {
+  status: WorkorderStatus;
+  label: string;
+  color: string;
+  dotColor: string;
+}[] = [
+  { status: "open", label: "Offen", color: "#3b82f6", dotColor: "#3b82f6" },
+  {
+    status: "scheduled",
+    label: "Geplant",
+    color: "#6366f1",
+    dotColor: "#6366f1",
+  },
+  {
+    status: "in_progress",
+    label: "In Arbeit",
+    color: "#22c55e",
+    dotColor: "#22c55e",
+  },
+  {
+    status: "completed",
+    label: "Erledigt",
+    color: "#10b981",
+    dotColor: "#10b981",
+  },
+  {
+    status: "cancelled",
+    label: "Abgebrochen",
+    color: "#62666d",
+    dotColor: "#62666d",
+  },
 ];
 
-const PRIORITY_CONFIG: Record<WorkorderPriority, { color: string; bg: string; label: string }> = {
-  critical: { color: "#ef4444", bg: "rgba(239,68,68,0.12)",  label: "Kritisch" },
-  high:     { color: "#f97316", bg: "rgba(249,115,22,0.12)", label: "Hoch" },
-  medium:   { color: "#eab308", bg: "rgba(234,179,8,0.12)",  label: "Mittel" },
-  low:      { color: "#62666d", bg: "rgba(255,255,255,0.04)", label: "Niedrig" },
+const PRIORITY_CONFIG: Record<
+  WorkorderPriority,
+  { color: string; bg: string; label: string }
+> = {
+  critical: { color: "#ef4444", bg: "rgba(239,68,68,0.12)", label: "Kritisch" },
+  high: { color: "#f97316", bg: "rgba(249,115,22,0.12)", label: "Hoch" },
+  medium: { color: "#eab308", bg: "rgba(234,179,8,0.12)", label: "Mittel" },
+  low: { color: "#62666d", bg: "rgba(255,255,255,0.04)", label: "Niedrig" },
 };
 
 // ═══════════════════════════════════════════════════════
@@ -60,7 +88,9 @@ function KanbanCard({
   const prCfg = PRIORITY_CONFIG[wo.priority];
   const dueDate = new Date(wo.scheduledEnd);
   const isOverdue =
-    dueDate < new Date() && wo.status !== "completed" && wo.status !== "cancelled";
+    dueDate < new Date() &&
+    wo.status !== "completed" &&
+    wo.status !== "cancelled";
 
   return (
     <motion.div
@@ -79,8 +109,10 @@ function KanbanCard({
         overflow: "hidden",
       }}
       onMouseEnter={(e) => {
-        (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.04)";
-        (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.12)";
+        (e.currentTarget as HTMLElement).style.background =
+          "rgba(255,255,255,0.04)";
+        (e.currentTarget as HTMLElement).style.borderColor =
+          "rgba(255,255,255,0.12)";
       }}
       onMouseLeave={(e) => {
         (e.currentTarget as HTMLElement).style.background = C.surfaceBg;
@@ -254,7 +286,13 @@ export function WorkorderKanban({
                     padding: "0 4px 12px 4px",
                   }}
                 >
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                    }}
+                  >
                     <span
                       style={{
                         width: "8px",
@@ -302,14 +340,15 @@ export function WorkorderKanban({
                         transition: "all 0.15s ease",
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.background = "rgba(255,255,255,0.06)";
+                        e.currentTarget.style.background =
+                          "rgba(255,255,255,0.06)";
                         e.currentTarget.style.color = C.textSecondary;
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.background = "transparent";
                         e.currentTarget.style.color = C.textQuaternary;
                       }}
-                      title="Neue Workorder"
+                      title='Neue Workorder'
                     >
                       <Plus size={14} />
                     </button>
@@ -317,7 +356,13 @@ export function WorkorderKanban({
                 </div>
 
                 {/* Cards */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "8px",
+                  }}
+                >
                   {items.map((wo, i) => (
                     <KanbanCard
                       key={wo.id}

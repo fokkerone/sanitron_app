@@ -41,19 +41,41 @@ const FONT = {
   heading: 'Quicksand, "Inter Variable", system-ui, sans-serif',
 };
 
-const STATUS_CONFIG: Record<WorkorderStatus, { color: string; bg: string; label: string }> = {
-  open:        { color: "#3b82f6", bg: "rgba(59,130,246,0.12)",  label: "Offen" },
-  scheduled:   { color: "#6366f1", bg: "rgba(99,102,241,0.12)",  label: "Geplant" },
-  in_progress: { color: "#22c55e", bg: "rgba(34,197,94,0.12)",   label: "In Arbeit" },
-  completed:   { color: "#10b981", bg: "rgba(16,185,129,0.12)",  label: "Erledigt" },
-  cancelled:   { color: "#62666d", bg: "rgba(255,255,255,0.04)", label: "Abgebrochen" },
+const STATUS_CONFIG: Record<
+  WorkorderStatus,
+  { color: string; bg: string; label: string }
+> = {
+  open: { color: "#3b82f6", bg: "rgba(59,130,246,0.12)", label: "Offen" },
+  scheduled: {
+    color: "#6366f1",
+    bg: "rgba(99,102,241,0.12)",
+    label: "Geplant",
+  },
+  in_progress: {
+    color: "#22c55e",
+    bg: "rgba(34,197,94,0.12)",
+    label: "In Arbeit",
+  },
+  completed: {
+    color: "#10b981",
+    bg: "rgba(16,185,129,0.12)",
+    label: "Erledigt",
+  },
+  cancelled: {
+    color: "#62666d",
+    bg: "rgba(255,255,255,0.04)",
+    label: "Abgebrochen",
+  },
 };
 
-const PRIORITY_CONFIG: Record<WorkorderPriority, { color: string; bg: string; label: string }> = {
-  critical: { color: "#ef4444", bg: "rgba(239,68,68,0.12)",  label: "Kritisch" },
-  high:     { color: "#f97316", bg: "rgba(249,115,22,0.12)", label: "Hoch" },
-  medium:   { color: "#eab308", bg: "rgba(234,179,8,0.12)",  label: "Mittel" },
-  low:      { color: "#62666d", bg: "rgba(255,255,255,0.04)", label: "Niedrig" },
+const PRIORITY_CONFIG: Record<
+  WorkorderPriority,
+  { color: string; bg: string; label: string }
+> = {
+  critical: { color: "#ef4444", bg: "rgba(239,68,68,0.12)", label: "Kritisch" },
+  high: { color: "#f97316", bg: "rgba(249,115,22,0.12)", label: "Hoch" },
+  medium: { color: "#eab308", bg: "rgba(234,179,8,0.12)", label: "Mittel" },
+  low: { color: "#62666d", bg: "rgba(255,255,255,0.04)", label: "Niedrig" },
 };
 
 const fmt = (d: string) =>
@@ -76,10 +98,24 @@ const fmtTime = (d: string) =>
 // Sub-components
 // ═══════════════════════════════════════════════════════
 
-function MetaItem({ label, children }: { label: string; children: React.ReactNode }) {
+function MetaItem({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-      <span style={{ fontSize: "11px", fontWeight: 510, color: C.textQuaternary, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+      <span
+        style={{
+          fontSize: "11px",
+          fontWeight: 510,
+          color: C.textQuaternary,
+          textTransform: "uppercase",
+          letterSpacing: "0.04em",
+        }}
+      >
         {label}
       </span>
       <div style={{ fontSize: "13px", color: C.textSecondary }}>{children}</div>
@@ -87,7 +123,13 @@ function MetaItem({ label, children }: { label: string; children: React.ReactNod
   );
 }
 
-function SectionHeading({ icon: Icon, children }: { icon: React.ComponentType<{ size: number }>; children: React.ReactNode }) {
+function SectionHeading({
+  icon: Icon,
+  children,
+}: {
+  icon: React.ComponentType<{ size: number }>;
+  children: React.ReactNode;
+}) {
   return (
     <h3
       style={{
@@ -202,8 +244,12 @@ export function WorkorderDetail({
               fontFeatureSettings: FONT.features,
               transition: "background 0.15s ease",
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = "#828fff"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.background = C.brand; }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = "#828fff";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = C.brand;
+            }}
           >
             <Edit size={14} /> Bearbeiten
           </button>
@@ -216,7 +262,15 @@ export function WorkorderDetail({
           transition={{ duration: 0.3 }}
           style={{ marginBottom: "28px" }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "8px", flexWrap: "wrap" }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "10px",
+              marginBottom: "8px",
+              flexWrap: "wrap",
+            }}
+          >
             <span
               style={{
                 display: "inline-flex",
@@ -230,7 +284,14 @@ export function WorkorderDetail({
                 background: stCfg.bg,
               }}
             >
-              <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: stCfg.color }} />
+              <span
+                style={{
+                  width: "7px",
+                  height: "7px",
+                  borderRadius: "50%",
+                  background: stCfg.color,
+                }}
+              />
               {stCfg.label}
             </span>
             <span
@@ -248,7 +309,9 @@ export function WorkorderDetail({
             >
               {prCfg.label}
             </span>
-            <span style={{ fontSize: "12px", color: C.textQuaternary }}>{workorder.id}</span>
+            <span style={{ fontSize: "12px", color: C.textQuaternary }}>
+              {workorder.id}
+            </span>
           </div>
           <h1
             style={{
@@ -263,7 +326,14 @@ export function WorkorderDetail({
           >
             {workorder.title}
           </h1>
-          <p style={{ fontSize: "14px", color: C.textTertiary, margin: 0, lineHeight: 1.6 }}>
+          <p
+            style={{
+              fontSize: "14px",
+              color: C.textTertiary,
+              margin: 0,
+              lineHeight: 1.6,
+            }}
+          >
             {workorder.description}
           </p>
         </motion.div>
@@ -284,23 +354,21 @@ export function WorkorderDetail({
             marginBottom: "24px",
           }}
         >
-          <MetaItem label="Erstellt">
-            {fmt(workorder.createdAt)}
-          </MetaItem>
-          <MetaItem label="Geplanter Zeitraum">
+          <MetaItem label='Erstellt'>{fmt(workorder.createdAt)}</MetaItem>
+          <MetaItem label='Geplanter Zeitraum'>
             {fmt(workorder.scheduledStart)} – {fmt(workorder.scheduledEnd)}
           </MetaItem>
           {workorder.actualStart && (
-            <MetaItem label="Tatsächlicher Start">
+            <MetaItem label='Tatsächlicher Start'>
               {fmt(workorder.actualStart)}
             </MetaItem>
           )}
           {workorder.actualEnd && (
-            <MetaItem label="Tatsächliches Ende">
+            <MetaItem label='Tatsächliches Ende'>
               {fmt(workorder.actualEnd)}
             </MetaItem>
           )}
-          <MetaItem label="Turbine">
+          <MetaItem label='Turbine'>
             <button
               onClick={() => onTurbineClick?.(workorder.turbineId)}
               style={{
@@ -319,10 +387,12 @@ export function WorkorderDetail({
             >
               {workorder.turbineName} <ExternalLink size={11} />
             </button>
-            <div style={{ fontSize: "11px", color: C.textQuaternary }}>{workorder.siteName}</div>
+            <div style={{ fontSize: "11px", color: C.textQuaternary }}>
+              {workorder.siteName}
+            </div>
           </MetaItem>
           {workorder.incidentId && (
-            <MetaItem label="Incident">
+            <MetaItem label='Incident'>
               <button
                 onClick={() => onIncidentClick?.(workorder.incidentId!)}
                 style={{
@@ -384,10 +454,18 @@ export function WorkorderDetail({
                   }}
                 />
                 <div>
-                  <div style={{ fontSize: "13px", fontWeight: 510, color: C.textPrimary }}>
+                  <div
+                    style={{
+                      fontSize: "13px",
+                      fontWeight: 510,
+                      color: C.textPrimary,
+                    }}
+                  >
                     {a.name}
                   </div>
-                  <div style={{ fontSize: "11px", color: C.textQuaternary }}>{a.initials}</div>
+                  <div style={{ fontSize: "11px", color: C.textQuaternary }}>
+                    {a.initials}
+                  </div>
                 </div>
               </div>
             ))}
@@ -408,12 +486,28 @@ export function WorkorderDetail({
           }}
         >
           <SectionHeading icon={Clock}>Zeiterfassung</SectionHeading>
-          <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+          >
             {/* Planned */}
             <div>
-              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "6px" }}>
-                <span style={{ fontSize: "12px", color: C.textTertiary }}>Geplant</span>
-                <span style={{ fontSize: "12px", fontVariantNumeric: "tabular-nums", color: C.textTertiary }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  marginBottom: "6px",
+                }}
+              >
+                <span style={{ fontSize: "12px", color: C.textTertiary }}>
+                  Geplant
+                </span>
+                <span
+                  style={{
+                    fontSize: "12px",
+                    fontVariantNumeric: "tabular-nums",
+                    color: C.textTertiary,
+                  }}
+                >
                   {workorder.plannedHours}h
                 </span>
               </div>
@@ -437,8 +531,16 @@ export function WorkorderDetail({
             </div>
             {/* Actual */}
             <div>
-              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "6px" }}>
-                <span style={{ fontSize: "12px", color: C.textTertiary }}>Tatsächlich</span>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  marginBottom: "6px",
+                }}
+              >
+                <span style={{ fontSize: "12px", color: C.textTertiary }}>
+                  Tatsächlich
+                </span>
                 <span
                   style={{
                     fontSize: "12px",
@@ -448,7 +550,8 @@ export function WorkorderDetail({
                   }}
                 >
                   {workorder.actualHours}h
-                  {overBudget && ` (+${(workorder.actualHours - workorder.plannedHours).toFixed(1)}h)`}
+                  {overBudget &&
+                    ` (+${(workorder.actualHours - workorder.plannedHours).toFixed(1)}h)`}
                 </span>
               </div>
               <div
@@ -514,8 +617,18 @@ export function WorkorderDetail({
                 </thead>
                 <tbody>
                   {workorder.materials.map((m) => (
-                    <tr key={m.id} style={{ borderBottom: `1px solid ${C.borderSubtle}` }}>
-                      <td style={{ padding: "10px 12px", fontSize: "13px", color: C.textPrimary, fontWeight: 510 }}>
+                    <tr
+                      key={m.id}
+                      style={{ borderBottom: `1px solid ${C.borderSubtle}` }}
+                    >
+                      <td
+                        style={{
+                          padding: "10px 12px",
+                          fontSize: "13px",
+                          color: C.textPrimary,
+                          fontWeight: 510,
+                        }}
+                      >
                         {m.name}
                       </td>
                       <td
@@ -523,15 +636,27 @@ export function WorkorderDetail({
                           padding: "10px 12px",
                           fontSize: "12px",
                           color: C.textQuaternary,
-                          fontFamily: 'Berkeley Mono, ui-monospace, monospace',
+                          fontFamily: "Berkeley Mono, ui-monospace, monospace",
                         }}
                       >
                         {m.articleNo}
                       </td>
-                      <td style={{ padding: "10px 12px", fontSize: "13px", fontVariantNumeric: "tabular-nums" }}>
+                      <td
+                        style={{
+                          padding: "10px 12px",
+                          fontSize: "13px",
+                          fontVariantNumeric: "tabular-nums",
+                        }}
+                      >
                         {m.quantity}
                       </td>
-                      <td style={{ padding: "10px 12px", fontSize: "13px", color: C.textTertiary }}>
+                      <td
+                        style={{
+                          padding: "10px 12px",
+                          fontSize: "13px",
+                          color: C.textTertiary,
+                        }}
+                      >
                         {m.unit}
                       </td>
                     </tr>
@@ -559,7 +684,14 @@ export function WorkorderDetail({
           </SectionHeading>
 
           {/* Comment list */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "16px" }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "12px",
+              marginBottom: "16px",
+            }}
+          >
             {workorder.comments.map((c) => (
               <div
                 key={c.id}
@@ -578,20 +710,46 @@ export function WorkorderDetail({
                     marginBottom: "6px",
                   }}
                 >
-                  <span style={{ fontSize: "13px", fontWeight: 510, color: C.textPrimary }}>
+                  <span
+                    style={{
+                      fontSize: "13px",
+                      fontWeight: 510,
+                      color: C.textPrimary,
+                    }}
+                  >
                     {c.authorName}
                   </span>
-                  <span style={{ fontSize: "11px", color: C.textQuaternary, fontVariantNumeric: "tabular-nums" }}>
+                  <span
+                    style={{
+                      fontSize: "11px",
+                      color: C.textQuaternary,
+                      fontVariantNumeric: "tabular-nums",
+                    }}
+                  >
                     {fmtTime(c.createdAt)}
                   </span>
                 </div>
-                <p style={{ fontSize: "13px", color: C.textSecondary, margin: 0, lineHeight: 1.6 }}>
+                <p
+                  style={{
+                    fontSize: "13px",
+                    color: C.textSecondary,
+                    margin: 0,
+                    lineHeight: 1.6,
+                  }}
+                >
                   {c.text}
                 </p>
               </div>
             ))}
             {workorder.comments.length === 0 && (
-              <div style={{ padding: "16px", textAlign: "center", fontSize: "12px", color: C.textQuaternary }}>
+              <div
+                style={{
+                  padding: "16px",
+                  textAlign: "center",
+                  fontSize: "12px",
+                  color: C.textQuaternary,
+                }}
+              >
                 Noch keine Kommentare
               </div>
             )}
@@ -602,7 +760,7 @@ export function WorkorderDetail({
             <textarea
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
-              placeholder="Kommentar hinzufügen..."
+              placeholder='Kommentar hinzufügen...'
               rows={2}
               style={{
                 flex: 1,
@@ -635,7 +793,9 @@ export function WorkorderDetail({
                 height: "40px",
                 borderRadius: "8px",
                 border: "none",
-                background: commentText.trim() ? C.brand : "rgba(255,255,255,0.04)",
+                background: commentText.trim()
+                  ? C.brand
+                  : "rgba(255,255,255,0.04)",
                 color: commentText.trim() ? "#fff" : C.textQuaternary,
                 cursor: commentText.trim() ? "pointer" : "not-allowed",
                 transition: "all 0.15s ease",

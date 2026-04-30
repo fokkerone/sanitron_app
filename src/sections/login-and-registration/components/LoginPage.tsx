@@ -41,22 +41,22 @@ const FONT = {
 
 function GoogleIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+    <svg width='18' height='18' viewBox='0 0 24 24' fill='none'>
       <path
-        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-        fill="#4285F4"
+        d='M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z'
+        fill='#4285F4'
       />
       <path
-        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-        fill="#34A853"
+        d='M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z'
+        fill='#34A853'
       />
       <path
-        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-        fill="#FBBC05"
+        d='M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z'
+        fill='#FBBC05'
       />
       <path
-        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-        fill="#EA4335"
+        d='M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z'
+        fill='#EA4335'
       />
     </svg>
   );
@@ -64,50 +64,48 @@ function GoogleIcon() {
 
 function MicrosoftIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 21 21" fill="none">
-      <rect x="1" y="1" width="9" height="9" fill="#F25022" />
-      <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
-      <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
-      <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
+    <svg width='18' height='18' viewBox='0 0 21 21' fill='none'>
+      <rect x='1' y='1' width='9' height='9' fill='#F25022' />
+      <rect x='11' y='1' width='9' height='9' fill='#7FBA00' />
+      <rect x='1' y='11' width='9' height='9' fill='#00A4EF' />
+      <rect x='11' y='11' width='9' height='9' fill='#FFB900' />
     </svg>
   );
 }
-
-
 
 function EyeIcon({ open }: { open: boolean }) {
   if (open) {
     return (
       <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        width='18'
+        height='18'
+        viewBox='0 0 24 24'
+        fill='none'
+        stroke='currentColor'
+        strokeWidth='1.5'
+        strokeLinecap='round'
+        strokeLinejoin='round'
       >
-        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-        <circle cx="12" cy="12" r="3" />
+        <path d='M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z' />
+        <circle cx='12' cy='12' r='3' />
       </svg>
     );
   }
   return (
     <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      width='18'
+      height='18'
+      viewBox='0 0 24 24'
+      fill='none'
+      stroke='currentColor'
+      strokeWidth='1.5'
+      strokeLinecap='round'
+      strokeLinejoin='round'
     >
-      <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
-      <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
-      <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
-      <line x1="2" x2="22" y1="2" y2="22" />
+      <path d='M9.88 9.88a3 3 0 1 0 4.24 4.24' />
+      <path d='M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68' />
+      <path d='M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61' />
+      <line x1='2' x2='22' y1='2' y2='22' />
     </svg>
   );
 }
@@ -151,7 +149,7 @@ export function LoginPage({
 
   return (
     <div
-      className="min-h-screen flex"
+      className='min-h-screen flex'
       style={{
         fontFamily: FONT.body,
         fontFeatureSettings: FONT.features,
@@ -161,19 +159,19 @@ export function LoginPage({
       {/* ================================================================= */}
       {/* LEFT SIDE — Abstract Gradient with Branding */}
       {/* ================================================================= */}
-      <div className="hidden lg:flex lg:w-1/2 xl:w-[55%] relative overflow-hidden items-center justify-center">
+      <div className='hidden lg:flex lg:w-1/2 xl:w-[55%] relative overflow-hidden items-center justify-center'>
         {/* Layered gradient background */}
-        <div className="absolute inset-0">
+        <div className='absolute inset-0'>
           {/* Base dark gradient */}
           <div
-            className="absolute inset-0"
+            className='absolute inset-0'
             style={{
               background: `linear-gradient(135deg, ${C.bg} 0%, #0d1b2a 30%, #162a3f 60%, ${C.bg} 100%)`,
             }}
           />
           {/* Brand color orbs */}
           <motion.div
-            className="absolute w-[600px] h-[600px] rounded-full opacity-20 blur-[120px]"
+            className='absolute w-[600px] h-[600px] rounded-full opacity-20 blur-[120px]'
             style={{ background: C.brand, top: "10%", left: "20%" }}
             animate={{
               scale: [1, 1.1, 1],
@@ -183,7 +181,7 @@ export function LoginPage({
             transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
           />
           <motion.div
-            className="absolute w-[400px] h-[400px] rounded-full opacity-15 blur-[100px]"
+            className='absolute w-[400px] h-[400px] rounded-full opacity-15 blur-[100px]'
             style={{ background: C.accent, bottom: "15%", right: "10%" }}
             animate={{
               scale: [1, 1.15, 1],
@@ -198,7 +196,7 @@ export function LoginPage({
             }}
           />
           <motion.div
-            className="absolute w-[300px] h-[300px] rounded-full opacity-10 blur-[80px]"
+            className='absolute w-[300px] h-[300px] rounded-full opacity-10 blur-[80px]'
             style={{ background: "#4f46e5", top: "50%", left: "50%" }}
             animate={{
               scale: [1, 1.2, 1],
@@ -214,7 +212,7 @@ export function LoginPage({
           />
           {/* Fine grid overlay for depth */}
           <div
-            className="absolute inset-0 opacity-[0.03]"
+            className='absolute inset-0 opacity-[0.03]'
             style={{
               backgroundImage: `
                 linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
@@ -225,7 +223,7 @@ export function LoginPage({
           />
           {/* Radial vignette */}
           <div
-            className="absolute inset-0"
+            className='absolute inset-0'
             style={{
               background:
                 "radial-gradient(ellipse at center, transparent 40%, rgba(3,15,28,0.7) 100%)",
@@ -235,19 +233,19 @@ export function LoginPage({
 
         {/* Branding content */}
         <motion.div
-          className="relative z-10 flex flex-col items-center text-center px-12 max-w-lg"
+          className='relative z-10 flex flex-col items-center text-center px-12 max-w-lg'
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
           {/* Logo */}
-          <div className="mb-8" style={{ color: C.textPrimary }}>
+          <div className='mb-8' style={{ color: C.textPrimary }}>
             <SanitronLogo size={40} />
           </div>
 
           {/* Product Name */}
           <h1
-            className="text-4xl mb-4"
+            className='text-4xl mb-4'
             style={{
               fontFamily: FONT.heading,
               fontWeight: 580,
@@ -260,7 +258,7 @@ export function LoginPage({
 
           {/* Tagline */}
           <p
-            className="text-base leading-relaxed"
+            className='text-base leading-relaxed'
             style={{
               color: C.textSecondary,
               fontWeight: 400,
@@ -272,7 +270,7 @@ export function LoginPage({
 
           {/* Decorative line */}
           <motion.div
-            className="mt-8 h-px w-16"
+            className='mt-8 h-px w-16'
             style={{
               background: `linear-gradient(90deg, transparent, ${C.brand}, transparent)`,
             }}
@@ -285,20 +283,20 @@ export function LoginPage({
       {/* ================================================================= */}
       {/* RIGHT SIDE — Login Form */}
       {/* ================================================================= */}
-      <div className="w-full lg:w-1/2 xl:w-[45%] flex items-center justify-center px-6 py-12 sm:px-12">
+      <div className='w-full lg:w-1/2 xl:w-[45%] flex items-center justify-center px-6 py-12 sm:px-12'>
         <motion.div
-          className="w-full max-w-[400px]"
+          className='w-full max-w-[400px]'
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
           {/* Mobile logo (visible only on small screens) */}
-          <div className="flex lg:hidden items-center gap-3 mb-10">
+          <div className='flex lg:hidden items-center gap-3 mb-10'>
             <div style={{ color: C.textPrimary }}>
               <SanitronLogo size={28} />
             </div>
             <span
-              className="text-xl"
+              className='text-xl'
               style={{
                 fontFamily: FONT.heading,
                 fontWeight: 580,
@@ -310,9 +308,9 @@ export function LoginPage({
           </div>
 
           {/* Heading */}
-          <div className="mb-8">
+          <div className='mb-8'>
             <h2
-              className="text-2xl mb-2"
+              className='text-2xl mb-2'
               style={{
                 fontFamily: FONT.heading,
                 fontWeight: 580,
@@ -323,7 +321,7 @@ export function LoginPage({
               Sign in
             </h2>
             <p
-              className="text-sm"
+              className='text-sm'
               style={{ color: C.textTertiary, fontWeight: 400 }}
             >
               Sign in to your account
@@ -331,15 +329,15 @@ export function LoginPage({
           </div>
 
           {/* Social Login Buttons */}
-          <div className="flex gap-3 mb-6">
+          <div className='flex gap-3 mb-6'>
             {socialProviders.map((provider) => {
               const Icon = providerIcons[provider.icon];
               return (
                 <button
                   key={provider.id}
-                  type="button"
+                  type='button'
                   onClick={() => onSocialLogin?.(provider.id)}
-                  className="flex-1 flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-md transition-all duration-200 cursor-pointer"
+                  className='flex-1 flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-md transition-all duration-200 cursor-pointer'
                   style={{
                     background: C.buttonGhost,
                     border: `1px solid ${C.borderStandard}`,
@@ -348,8 +346,7 @@ export function LoginPage({
                     fontWeight: 510,
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background =
-                      "rgba(255,255,255,0.08)";
+                    e.currentTarget.style.background = "rgba(255,255,255,0.08)";
                     e.currentTarget.style.borderColor =
                       "rgba(255,255,255,0.15)";
                   }}
@@ -366,53 +363,53 @@ export function LoginPage({
           </div>
 
           {/* Divider */}
-          <div className="flex items-center gap-3 mb-6">
+          <div className='flex items-center gap-3 mb-6'>
             <div
-              className="flex-1 h-px"
+              className='flex-1 h-px'
               style={{ background: C.borderStandard }}
             />
             <span
-              className="text-xs uppercase tracking-wider"
+              className='text-xs uppercase tracking-wider'
               style={{ color: C.textQuaternary, fontWeight: 510 }}
             >
               or
             </span>
             <div
-              className="flex-1 h-px"
+              className='flex-1 h-px'
               style={{ background: C.borderStandard }}
             />
           </div>
 
           {/* Login Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className='space-y-4'>
             {/* Error Message */}
             {error && (
               <motion.div
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex items-start gap-2.5 p-3 rounded-md"
+                className='flex items-start gap-2.5 p-3 rounded-md'
                 style={{
                   background: "rgba(239,68,68,0.08)",
                   border: "1px solid rgba(239,68,68,0.2)",
                 }}
               >
                 <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
+                  width='16'
+                  height='16'
+                  viewBox='0 0 24 24'
+                  fill='none'
                   stroke={C.error}
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="mt-0.5 shrink-0"
+                  strokeWidth='2'
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                  className='mt-0.5 shrink-0'
                 >
-                  <circle cx="12" cy="12" r="10" />
-                  <line x1="12" x2="12" y1="8" y2="12" />
-                  <line x1="12" x2="12.01" y1="16" y2="16" />
+                  <circle cx='12' cy='12' r='10' />
+                  <line x1='12' x2='12' y1='8' y2='12' />
+                  <line x1='12' x2='12.01' y1='16' y2='16' />
                 </svg>
                 <span
-                  className="text-sm"
+                  className='text-sm'
                   style={{ color: C.error, fontWeight: 400 }}
                 >
                   {error}
@@ -423,21 +420,21 @@ export function LoginPage({
             {/* Email Field */}
             <div>
               <label
-                className="block text-xs mb-1.5"
+                className='block text-xs mb-1.5'
                 style={{ color: C.textSecondary, fontWeight: 510 }}
               >
                 Email
               </label>
               <input
-                type="email"
+                type='email'
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);
                   if (error) setError(null);
                 }}
-                placeholder="name@company.com"
-                autoComplete="email"
-                className="w-full px-4 py-3 rounded-md text-sm outline-none transition-all duration-200"
+                placeholder='name@company.com'
+                autoComplete='email'
+                className='w-full px-4 py-3 rounded-md text-sm outline-none transition-all duration-200'
                 style={{
                   background: C.inputBg,
                   border: `1px solid ${C.borderStandard}`,
@@ -459,12 +456,12 @@ export function LoginPage({
             {/* Password Field */}
             <div>
               <label
-                className="block text-xs mb-1.5"
+                className='block text-xs mb-1.5'
                 style={{ color: C.textSecondary, fontWeight: 510 }}
               >
                 Password
               </label>
-              <div className="relative">
+              <div className='relative'>
                 <input
                   type={showPassword ? "text" : "password"}
                   value={password}
@@ -472,9 +469,9 @@ export function LoginPage({
                     setPassword(e.target.value);
                     if (error) setError(null);
                   }}
-                  placeholder="••••••••"
-                  autoComplete="current-password"
-                  className="w-full px-4 py-3 pr-10 rounded-md text-sm outline-none transition-all duration-200"
+                  placeholder='••••••••'
+                  autoComplete='current-password'
+                  className='w-full px-4 py-3 pr-10 rounded-md text-sm outline-none transition-all duration-200'
                   style={{
                     background: C.inputBg,
                     border: `1px solid ${C.borderStandard}`,
@@ -492,15 +489,11 @@ export function LoginPage({
                   }}
                 />
                 <button
-                  type="button"
+                  type='button'
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer"
+                  className='absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer'
                   style={{ color: C.textQuaternary }}
-                  aria-label={
-                    showPassword
-                      ? "Hide password"
-                      : "Show password"
-                  }
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   <EyeIcon open={showPassword} />
                 </button>
@@ -508,11 +501,11 @@ export function LoginPage({
             </div>
 
             {/* Forgot Password */}
-            <div className="flex justify-end">
+            <div className='flex justify-end'>
               <button
-                type="button"
+                type='button'
                 onClick={() => onForgotPassword?.()}
-                className="text-xs cursor-pointer transition-colors duration-200"
+                className='text-xs cursor-pointer transition-colors duration-200'
                 style={{ color: C.brand, fontWeight: 510 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.color = C.brandHover;
@@ -527,9 +520,9 @@ export function LoginPage({
 
             {/* Submit Button */}
             <motion.button
-              type="submit"
+              type='submit'
               disabled={isLoading}
-              className="w-full py-3 rounded-md text-sm cursor-pointer transition-all duration-200 mt-2"
+              className='w-full py-3 rounded-md text-sm cursor-pointer transition-all duration-200 mt-2'
               style={{
                 background: C.brand,
                 color: "#ffffff",
@@ -541,17 +534,16 @@ export function LoginPage({
               whileHover={{ scale: 1.01 }}
               whileTap={{ scale: 0.99 }}
               onMouseEnter={(e) => {
-                if (!isLoading)
-                  e.currentTarget.style.background = C.brandHover;
+                if (!isLoading) e.currentTarget.style.background = C.brandHover;
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = C.brand;
               }}
             >
               {isLoading ? (
-                <span className="flex items-center justify-center gap-2">
+                <span className='flex items-center justify-center gap-2'>
                   <motion.span
-                    className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full inline-block"
+                    className='w-4 h-4 border-2 border-white/30 border-t-white rounded-full inline-block'
                     animate={{ rotate: 360 }}
                     transition={{
                       duration: 0.8,
@@ -569,13 +561,13 @@ export function LoginPage({
 
           {/* Admin Contact Hint */}
           <p
-            className="mt-8 text-center text-xs"
+            className='mt-8 text-center text-xs'
             style={{ color: C.textQuaternary, fontWeight: 400 }}
           >
             No account?{" "}
             <a
               href={links.adminContact}
-              className="transition-colors duration-200"
+              className='transition-colors duration-200'
               style={{ color: C.textTertiary, fontWeight: 510 }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.color = C.textPrimary;

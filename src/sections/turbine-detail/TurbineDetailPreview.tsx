@@ -18,7 +18,11 @@ export default function TurbineDetailPreview() {
   )!;
 
   const nav = (path: string) => {
-    (window.top ?? window).location.href = path;
+    if (window.__CLICKDUMMY_NAVIGATE__) {
+      window.__CLICKDUMMY_NAVIGATE__(path);
+    } else {
+      (window.top ?? window).location.href = path;
+    }
   };
 
   return (

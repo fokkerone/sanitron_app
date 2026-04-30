@@ -1,57 +1,74 @@
-import { createBrowserRouter } from 'react-router-dom'
-import { ProductPage } from '@/components/ProductPage'
-import { DataShapePage } from '@/components/DataShapePage'
-import { DesignPage } from '@/components/DesignPage'
-import { SectionsPage } from '@/components/SectionsPage'
-import { SectionPage } from '@/components/SectionPage'
-import { ScreenDesignPage, ScreenDesignFullscreen } from '@/components/ScreenDesignPage'
-import { ShellDesignPage, ShellDesignFullscreen } from '@/components/ShellDesignPage'
-import { ClickdummyPage } from '@/components/ClickdummyPage'
-import { ExportPage } from '@/components/ExportPage'
+import { createBrowserRouter } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { ProductPage } from "@/components/ProductPage";
+import { DataShapePage } from "@/components/DataShapePage";
+import { DesignPage } from "@/components/DesignPage";
+import { SectionsPage } from "@/components/SectionsPage";
+import { SectionPage } from "@/components/SectionPage";
+import {
+  ScreenDesignPage,
+  ScreenDesignFullscreen,
+} from "@/components/ScreenDesignPage";
+import {
+  ShellDesignPage,
+  ShellDesignFullscreen,
+} from "@/components/ShellDesignPage";
+import { ClickdummyPage } from "@/components/ClickdummyPage";
+import { ExportPage } from "@/components/ExportPage";
+
+const ClickdummyApp = lazy(() => import("@/clickdummy/ClickdummyApp"));
 
 export const router = createBrowserRouter([
   {
-    path: '/',
+    path: "/",
     element: <ProductPage />,
   },
   {
-    path: '/data-shape',
+    path: "/data-shape",
     element: <DataShapePage />,
   },
   {
-    path: '/design',
+    path: "/design",
     element: <DesignPage />,
   },
   {
-    path: '/sections',
+    path: "/sections",
     element: <SectionsPage />,
   },
   {
-    path: '/sections/:sectionId',
+    path: "/sections/:sectionId",
     element: <SectionPage />,
   },
   {
-    path: '/sections/:sectionId/screen-designs/:screenDesignName',
+    path: "/sections/:sectionId/screen-designs/:screenDesignName",
     element: <ScreenDesignPage />,
   },
   {
-    path: '/sections/:sectionId/screen-designs/:screenDesignName/fullscreen',
+    path: "/sections/:sectionId/screen-designs/:screenDesignName/fullscreen",
     element: <ScreenDesignFullscreen />,
   },
   {
-    path: '/shell/design',
+    path: "/shell/design",
     element: <ShellDesignPage />,
   },
   {
-    path: '/shell/design/fullscreen',
+    path: "/shell/design/fullscreen",
     element: <ShellDesignFullscreen />,
   },
   {
-    path: '/clickdummy',
+    path: "/clickdummy",
     element: <ClickdummyPage />,
   },
   {
-    path: '/export',
+    path: "/clickdummy/preview",
+    element: (
+      <Suspense fallback={null}>
+        <ClickdummyApp />
+      </Suspense>
+    ),
+  },
+  {
+    path: "/export",
     element: <ExportPage />,
   },
-])
+]);

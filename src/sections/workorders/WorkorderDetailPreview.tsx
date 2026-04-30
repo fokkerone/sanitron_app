@@ -3,7 +3,11 @@ import data from "@/../product/sections/workorders/data.json";
 import { WorkorderDetail } from "./components/WorkorderDetail";
 
 const nav = (path: string) => {
-  (window.top ?? window).location.href = path;
+  if (window.__CLICKDUMMY_NAVIGATE__) {
+    window.__CLICKDUMMY_NAVIGATE__(path);
+  } else {
+    (window.top ?? window).location.href = path;
+  }
 };
 
 export default function WorkorderDetailPreview() {

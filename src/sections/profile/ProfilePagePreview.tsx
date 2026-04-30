@@ -19,9 +19,7 @@ export default function ProfilePagePreview() {
       onToggleNotification={(type, ch, enabled) =>
         console.log("Toggle notification:", type, ch, enabled)
       }
-      onSeverityThresholdChange={(t) =>
-        console.log("Severity threshold:", t)
-      }
+      onSeverityThresholdChange={(t) => console.log("Severity threshold:", t)}
       onChangePassword={(curr, next) =>
         console.log("Change password:", curr, "→", next)
       }

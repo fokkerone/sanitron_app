@@ -63,7 +63,7 @@ const FONT = {
   family: 'Inter Variable, "Inter", system-ui, sans-serif',
   features: '"cv01", "ss03"',
   heading: 'Quicksand, "Inter Variable", system-ui, sans-serif',
-  mono: 'Berkeley Mono, ui-monospace, SF Mono, Menlo, monospace',
+  mono: "Berkeley Mono, ui-monospace, SF Mono, Menlo, monospace",
 };
 
 // ═══════════════════════════════════════════════════════
@@ -91,19 +91,29 @@ function formatDate(dateStr: string): string {
   });
 }
 
-const CHANNEL_LABELS: Record<NotificationChannel, { label: string; icon: typeof Mail }> = {
+const CHANNEL_LABELS: Record<
+  NotificationChannel,
+  { label: string; icon: typeof Mail }
+> = {
   email: { label: "E-Mail", icon: Mail },
   push: { label: "Push", icon: Bell },
   inApp: { label: "In-App", icon: Monitor },
 };
 
-const SEVERITY_OPTIONS: { value: SeverityThreshold; label: string; desc: string }[] = [
+const SEVERITY_OPTIONS: {
+  value: SeverityThreshold;
+  label: string;
+  desc: string;
+}[] = [
   { value: "info", label: "Info", desc: "Alle Benachrichtigungen" },
   { value: "warning", label: "Warnung", desc: "Warnungen + Kritisch" },
   { value: "critical", label: "Kritisch", desc: "Nur kritische Alerts" },
 ];
 
-const ACTIVITY_ICONS: Record<ActivityAction, { icon: typeof ClipboardList; color: string }> = {
+const ACTIVITY_ICONS: Record<
+  ActivityAction,
+  { icon: typeof ClipboardList; color: string }
+> = {
   workorder_created: { icon: ClipboardList, color: C.brand },
   workorder_completed: { icon: CheckCircle2, color: C.success },
   alert_acknowledged: { icon: AlertTriangle, color: C.warning },
@@ -250,7 +260,9 @@ function FormField({
           if (!disabled) e.currentTarget.style.borderColor = C.brand;
         }}
         onBlur={(e) => {
-          e.currentTarget.style.borderColor = disabled ? C.borderSubtle : C.borderStandard;
+          e.currentTarget.style.borderColor = disabled
+            ? C.borderSubtle
+            : C.borderStandard;
         }}
       />
     </div>
@@ -431,7 +443,9 @@ function GhostButton({
       }}
       onMouseEnter={(e) => {
         e.currentTarget.style.background = C.surfaceHover;
-        e.currentTarget.style.borderColor = danger ? C.error + "40" : C.brand + "40";
+        e.currentTarget.style.borderColor = danger
+          ? C.error + "40"
+          : C.brand + "40";
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.background = C.surfaceElevated;
@@ -539,8 +553,8 @@ export function ProfilePage({
         <SectionCard delay={0.05}>
           <SectionHeading
             icon={User}
-            title="Persönliche Daten"
-            description="Dein Name, E-Mail und Kontaktdaten."
+            title='Persönliche Daten'
+            description='Dein Name, E-Mail und Kontaktdaten.'
           />
 
           {/* Avatar row — inspired by nav.jpg */}
@@ -641,7 +655,7 @@ export function ProfilePage({
             {/* Avatar actions */}
             <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
               <GhostButton
-                label="Ändern"
+                label='Ändern'
                 icon={Camera}
                 onClick={() => {
                   const input = document.createElement("input");
@@ -655,7 +669,7 @@ export function ProfilePage({
                 }}
               />
               <GhostButton
-                label="Entfernen"
+                label='Entfernen'
                 icon={Trash2}
                 onClick={() => onRemoveAvatar?.()}
                 danger
@@ -672,34 +686,44 @@ export function ProfilePage({
             }}
           >
             <FormField
-              label="Vorname"
+              label='Vorname'
               value={profileForm.firstName}
               onChange={(v) => setProfileForm((p) => ({ ...p, firstName: v }))}
             />
             <FormField
-              label="Nachname"
+              label='Nachname'
               value={profileForm.lastName}
               onChange={(v) => setProfileForm((p) => ({ ...p, lastName: v }))}
             />
             <FormField
-              label="E-Mail"
+              label='E-Mail'
               value={profileForm.email}
-              type="email"
+              type='email'
               onChange={(v) => setProfileForm((p) => ({ ...p, email: v }))}
             />
             <FormField
-              label="Telefon"
+              label='Telefon'
               value={profileForm.phone}
-              type="tel"
+              type='tel'
               onChange={(v) => setProfileForm((p) => ({ ...p, phone: v }))}
             />
-            <FormField label="Rolle" value={user.role} disabled />
-            <FormField label="Organisation" value={user.organization} disabled />
+            <FormField label='Rolle' value={user.role} disabled />
+            <FormField
+              label='Organisation'
+              value={user.organization}
+              disabled
+            />
           </div>
 
-          <div style={{ marginTop: 18, display: "flex", justifyContent: "flex-end" }}>
+          <div
+            style={{
+              marginTop: 18,
+              display: "flex",
+              justifyContent: "flex-end",
+            }}
+          >
             <PrimaryButton
-              label="Änderungen speichern"
+              label='Änderungen speichern'
               disabled={!profileChanged}
               onClick={() => onSaveProfile?.(profileForm)}
             />
@@ -712,8 +736,8 @@ export function ProfilePage({
         <SectionCard delay={0.1}>
           <SectionHeading
             icon={Bell}
-            title="Benachrichtigungen"
-            description="Wähle, wie und wann du benachrichtigt wirst."
+            title='Benachrichtigungen'
+            description='Wähle, wie und wann du benachrichtigt wirst.'
           />
 
           {/* Toggle grid */}
@@ -807,9 +831,7 @@ export function ProfilePage({
                     >
                       <Toggle
                         enabled={at[ch]}
-                        onChange={(v) =>
-                          onToggleNotification?.(at.type, ch, v)
-                        }
+                        onChange={(v) => onToggleNotification?.(at.type, ch, v)}
                       />
                     </div>
                   ),
@@ -889,8 +911,8 @@ export function ProfilePage({
         <SectionCard delay={0.15}>
           <SectionHeading
             icon={Shield}
-            title="Sicherheit"
-            description="Passwort und Zwei-Faktor-Authentifizierung."
+            title='Sicherheit'
+            description='Passwort und Zwei-Faktor-Authentifizierung.'
           />
 
           {/* 2FA Toggle */}
@@ -993,40 +1015,35 @@ export function ProfilePage({
               }}
             >
               <FormField
-                label="Aktuelles Passwort"
+                label='Aktuelles Passwort'
                 value={passwordForm.current}
-                type="password"
-                onChange={(v) =>
-                  setPasswordForm((p) => ({ ...p, current: v }))
-                }
+                type='password'
+                onChange={(v) => setPasswordForm((p) => ({ ...p, current: v }))}
               />
               <FormField
-                label="Neues Passwort"
+                label='Neues Passwort'
                 value={passwordForm.new}
-                type="password"
+                type='password'
                 onChange={(v) => setPasswordForm((p) => ({ ...p, new: v }))}
               />
               <FormField
-                label="Passwort bestätigen"
+                label='Passwort bestätigen'
                 value={passwordForm.confirm}
-                type="password"
-                onChange={(v) =>
-                  setPasswordForm((p) => ({ ...p, confirm: v }))
-                }
+                type='password'
+                onChange={(v) => setPasswordForm((p) => ({ ...p, confirm: v }))}
               />
             </div>
-            {passwordForm.new.length > 0 &&
-              passwordForm.new.length < 8 && (
-                <div
-                  style={{
-                    fontSize: 11,
-                    color: C.warning,
-                    fontWeight: 510,
-                  }}
-                >
-                  Mindestens 8 Zeichen erforderlich
-                </div>
-              )}
+            {passwordForm.new.length > 0 && passwordForm.new.length < 8 && (
+              <div
+                style={{
+                  fontSize: 11,
+                  color: C.warning,
+                  fontWeight: 510,
+                }}
+              >
+                Mindestens 8 Zeichen erforderlich
+              </div>
+            )}
             {passwordForm.confirm.length > 0 &&
               passwordForm.new !== passwordForm.confirm && (
                 <div
@@ -1041,7 +1058,7 @@ export function ProfilePage({
               )}
             <div style={{ display: "flex", justifyContent: "flex-end" }}>
               <PrimaryButton
-                label="Passwort ändern"
+                label='Passwort ändern'
                 disabled={!passwordValid}
                 onClick={() => {
                   onChangePassword?.(passwordForm.current, passwordForm.new);
@@ -1058,8 +1075,8 @@ export function ProfilePage({
         <SectionCard delay={0.2}>
           <SectionHeading
             icon={Settings}
-            title="App-Einstellungen"
-            description="Sprache, Zeitzone und Theme."
+            title='App-Einstellungen'
+            description='Sprache, Zeitzone und Theme.'
           />
 
           <div
@@ -1071,19 +1088,19 @@ export function ProfilePage({
             }}
           >
             <SelectField
-              label="Sprache"
+              label='Sprache'
               value={appSettings.language}
               options={appSettings.languageOptions}
               onChange={(v) => onChangeAppSetting?.("language", v)}
             />
             <SelectField
-              label="Zeitzone"
+              label='Zeitzone'
               value={appSettings.timezone}
               options={appSettings.timezoneOptions}
               onChange={(v) => onChangeAppSetting?.("timezone", v)}
             />
             <SelectField
-              label="Datumsformat"
+              label='Datumsformat'
               value={appSettings.dateFormat}
               options={appSettings.dateFormatOptions}
               onChange={(v) => onChangeAppSetting?.("dateFormat", v)}
@@ -1151,8 +1168,8 @@ export function ProfilePage({
         <SectionCard delay={0.25}>
           <SectionHeading
             icon={Code2}
-            title="API & Integrationen"
-            description="Zugang zur Sanitron REST API."
+            title='API & Integrationen'
+            description='Zugang zur Sanitron REST API.'
           />
 
           <div
@@ -1238,8 +1255,8 @@ export function ProfilePage({
         <SectionCard delay={0.3}>
           <SectionHeading
             icon={Clock}
-            title="Aktivitätshistorie"
-            description="Deine letzten Aktionen auf der Plattform."
+            title='Aktivitätshistorie'
+            description='Deine letzten Aktionen auf der Plattform.'
           />
 
           <div

@@ -2,7 +2,11 @@ import data from "@/../product/sections/alerts/data.json";
 import { AlertFeed } from "./components/AlertFeed";
 
 const nav = (path: string) => {
-  (window.top ?? window).location.href = path;
+  if (window.__CLICKDUMMY_NAVIGATE__) {
+    window.__CLICKDUMMY_NAVIGATE__(path);
+  } else {
+    (window.top ?? window).location.href = path;
+  }
 };
 
 export default function AlertFeedPreview() {

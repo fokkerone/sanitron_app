@@ -100,7 +100,11 @@ export interface ProfilePageProps {
   /** Called when user removes their avatar */
   onRemoveAvatar?: () => void;
   /** Called when notification toggle changes */
-  onToggleNotification?: (type: string, channel: NotificationChannel, enabled: boolean) => void;
+  onToggleNotification?: (
+    type: string,
+    channel: NotificationChannel,
+    enabled: boolean,
+  ) => void;
   /** Called when severity threshold changes */
   onSeverityThresholdChange?: (threshold: SeverityThreshold) => void;
   /** Called when user submits password change */

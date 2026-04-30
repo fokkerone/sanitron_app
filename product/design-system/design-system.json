@@ -1,0 +1,110 @@
+{
+  "colors": {
+    "brand": {
+      "primary": "#5e6ad2",
+      "accent": "#E76E80",
+      "accentHover": "#828fff",
+      "security": "#7a7fad"
+    },
+    "backgrounds": {
+      "marketingDark": "#030F1C",
+      "appDark": "#0A1219",
+      "panelDark": "#0C1824",
+      "level3Surface": "#152738",
+      "secondarySurface": "#1F2F3F"
+    },
+    "text": {
+      "primary": "#f7f8f8",
+      "secondary": "#d0d6e0",
+      "tertiary": "#8a8f98",
+      "quaternary": "#62666d"
+    },
+    "border": {
+      "primary": "#152738",
+      "secondary": "#1F2F3F",
+      "tertiary": "#1F2F3F",
+      "subtle": "rgba(255,255,255,0.05)",
+      "standard": "rgba(255,255,255,0.08)",
+      "lineTint": "#233649",
+      "lineTertiary": "#324659"
+    },
+    "lightMode": {
+      "background": "#f7f8f8",
+      "surface": "#f3f4f5",
+      "surfaceAlt": "#f5f6f7",
+      "border": "#d0d6e0",
+      "borderAlt": "#e6e6e6",
+      "white": "#ffffff"
+    },
+    "overlay": "rgba(0,0,0,0.85)",
+    "status": {
+      "success": "#27a644",
+      "emerald": "#10b981",
+      "warning": "shadcn-default",
+      "error": "shadcn-default"
+    }
+  },
+  "typography": {
+    "heading": "Quicksand",
+    "headingWeight": 580,
+    "body": "Inter Variable",
+    "bodyFeatures": "\"cv01\", \"ss03\"",
+    "bodySignatureWeight": 510,
+    "mono": "Berkeley Mono"
+  },
+  "personality": {
+    "adjectives": [
+      "precise",
+      "engineered",
+      "sustainable",
+      "modern",
+      "robust",
+      "reliable",
+      "technical"
+    ],
+    "mood": "Dark-mode-native precision engineering meets clean energy — a controlled, professional atmosphere where information emerges from darkness like instrument readouts in a control room."
+  },
+  "voice": {
+    "tone": "Technisch-sachlich und präzise",
+    "characteristics": [
+      "Klar und direkt",
+      "Datengetrieben",
+      "Fachlich kompetent",
+      "Keine unnötigen Worte"
+    ],
+    "writingStyle": "Kurze, präzise Sätze. Technische Begriffe werden selbstverständlich verwendet. Zahlen und Messwerte stehen im Vordergrund."
+  },
+  "uiStyle": {
+    "borderRadius": {
+      "micro": "2px",
+      "standard": "6px",
+      "comfortable": "8px",
+      "card": "10px",
+      "panel": "12px",
+      "large": "22px",
+      "pill": "9999px",
+      "circle": "50%"
+    },
+    "shadows": "luminance-stacking",
+    "density": "comfortable",
+    "elevation": {
+      "flat": "#030F1C",
+      "subtle": "rgba(0,0,0,0.03) 0px 1.2px 0px",
+      "surface": "rgba(255,255,255,0.05) bg + 1px solid rgba(255,255,255,0.08)",
+      "inset": "rgba(0,0,0,0.2) 0px 0px 12px 0px inset",
+      "elevated": "rgba(0,0,0,0.4) 0px 2px 4px",
+      "dialog": "multi-layer shadow stack"
+    }
+  },
+  "logo": {
+    "primaryFile": null,
+    "component": "SanitronLogo (animated SVG webhook icon via motion/react)",
+    "usageNotes": "Animated on hover, three-path SVG stroke icon. Use currentColor for stroke."
+  },
+  "iconography": {
+    "library": "lucide-animated + animate-ui",
+    "style": "Liquid/water visual language — motion-first to reinforce turbine energy theme"
+  },
+  "resources": [],
+  "generatedAt": "2026-04-30T00:00:00.000Z"
+}
